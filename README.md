@@ -63,7 +63,7 @@
   - GitHub Releases 官方
   - 官网镜像
   - Pages 文件镜像（`https://plainpad-files.pages.dev`）
-  - 蓝奏云（密码 `ppad`）
+  - 蓝奏云（[下载页](https://plainpad.lanzoue.com/iJhAK4hnhmkj)，密码 `ppad`）
 - 应用内下载并校验 SHA-256；只保存文件，不自动安装
 - 镜像不可用时提示改用 GitHub
 
@@ -99,7 +99,7 @@ PlainPad 只声明一个普通权限：
 
 - [GitHub Releases](https://github.com/Gaoxdwqxql/PlainPad/releases)
 - 官网：[https://sunwe.dpdns.org/app/PlainPad/](https://sunwe.dpdns.org/app/PlainPad/)
-- 蓝奏云密码：`ppad`
+- 蓝奏云：[PlainPad-v1.2.1.apk](https://plainpad.lanzoue.com/iJhAK4hnhmkj)，密码 `ppad`
 
 当前正式版：`v1.2.1`
 
