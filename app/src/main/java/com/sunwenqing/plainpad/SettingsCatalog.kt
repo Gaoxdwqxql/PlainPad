@@ -42,7 +42,8 @@ object SettingsCatalog {
         SettingsItem("startup_mode", R.string.settings_startup_mode, R.string.settings_startup_hint, "tabs"),
 
         // 其他
-        SettingsItem("more_menu", R.string.settings_more_menu, R.string.settings_more_menu_desc, "other")
+        SettingsItem("more_menu", R.string.settings_more_menu, R.string.settings_more_menu_desc, "other"),
+        SettingsItem("version_center", R.string.menu_versions, 0, "other")
     )
 
     /**

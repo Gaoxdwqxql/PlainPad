@@ -217,6 +217,7 @@
     <string name="status_item_max_line">Maximale Zeilenbreite</string>
     <string name="status_item_letters">Buchstaben</string>
     <string name="status_item_invisible">Unsichtbare Zeichen</string>
+    <string name="status_draft_saved">Entwurf gesichert</string>
 
     <!-- Special Chars -->
     <string name="insert_special_cd">Sonderzeichen einfügen</string>
@@ -284,8 +285,23 @@
 
     <!-- Help -->
     <string name="menu_help">Hilfe</string>
+    <string name="menu_typewriter">Schreibmaschinen-Ton</string>
+    <string name="menu_check_update">Nach Updates suchen</string>
+    <string name="menu_versions">Versionen &amp; Downloads</string>
+    <string name="menu_drafts">Entwurfsbox</string>
+    <string name="menu_auto_update">Automatisch nach Updates suchen</string>
+    <string name="typewriter_enabled">Schreibmaschinen-Ton an</string>
+    <string name="typewriter_disabled">Schreibmaschinen-Ton aus</string>
+    <string name="auto_update_enabled">Täglich nach Updates suchen</string>
+    <string name="auto_update_disabled">Automatische Updatesuche aus</string>
+    <string name="update_checking">Suche nach Updates…</string>
+    <string name="update_new_title">Neue Version verfügbar</string>
+    <string name="update_new_message">%1$s\n\nAktuelle Version: %2$s</string>
+    <string name="update_view">Ansehen</string>
+    <string name="update_latest">Sie sind auf dem neuesten Stand</string>
+    <string name="update_failed">Updatesuche fehlgeschlagen</string>
     <string name="help_title">Hilfe</string>
-    <string name="help_intro">PlainPad ist ein schlanker, reiner, offline arbeitender Plain-Text-Editor. Unten finden Sie die Anleitung zu allen Funktionen. Tippen Sie auf den Zurück-Pfeil oder drücken Sie Zurück, um zu beenden.</string>
+    <string name="help_intro">PlainPad ist ein schlanker, reiner Plain-Text-Editor. Unten finden Sie die Anleitung zu allen Funktionen. Tippen Sie auf den Zurück-Pfeil oder drücken Sie Zurück, um zu beenden.</string>
 
     <string name="help_section_file">Dateioperationen</string>
     <string name="help_file_content">• Neu: Menü → Neu oder das + am Ende der Tab-Leiste\n• Öffnen: Menü → Öffnen… über die System-Dateiauswahl\n• Speichern: Speichern-Symbol in der oberen Leiste → Aktuelle speichern\n• Alle speichern: Alle benannten und geänderten Tabs speichern\n• Speichern unter: Zuerst Kodierung, dann Speicherort wählen\n• Tab schließen: Auf × am Tab tippen oder Menü → Tab schließen\n• Zuletzt verwendete Dateien: Menü → Zuletzt verwendete Dateien (letzte 10)\n• Standard festlegen: Menü → Als Standard-Editor festlegen</string>
@@ -315,7 +331,7 @@
     <string name="help_eol_content">Das aktuelle Zeilenende-Format (CRLF oder LF) wird in der unteren Leiste neben der Kodierung angezeigt.\n• Windows verwendet CRLF (\\r\\n)\n• Unix / macOS verwendet LF (\\n)\n\nTippen Sie in der unteren Leiste auf die Bezeichnung CRLF oder LF, um zwischen ihnen zu wechseln und Formatierungsprobleme zwischen verschiedenen Betriebssystemen zu vermeiden.</string>
 
     <string name="help_section_large_file">Großdatei-Modus</string>
-    <string name="help_large_file_content">Um auf Mobilgeräten eine möglichst flüssige Bedienung zu gewährleisten, behandelt PlainPad sehr große Texte speziell:\n• Lesegrenze: Bis zu 20 MB. Überschüssiger Inhalt wird mit einem Hinweis abgeschnitten.\n• Leistungsschutz: Wenn eine einzelne Datei mehr als 3 Millionen Zeichen umfasst oder eine extrem lange Zeile mit über 10.000 Zeichen enthält, wird automatisch der „Großdatei-Modus“ aktiviert.\n• Eingeschränkte Funktionen: Um Verzögerungen oder OOM (Out of Memory) zu vermeiden, sind Zeilennummern, Rückgängig/Wiederholen, Zoomen per Zwei-Finger-Geste, die Darstellung von Sonderzeichen und die Statistik in diesem Modus deaktiviert.</string>
+    <string name="help_large_file_content">Um auf Mobilgeräten eine möglichst flüssige Bedienung zu gewährleisten, behandelt PlainPad sehr große Texte speziell:\n• Lesegrenze: Bis zu 20 MB. Überschüssiger Inhalt wird mit einem Hinweis abgeschnitten.\n• Leistungsschutz: Wenn eine einzelne Datei mehr als 10 Millionen Zeichen umfasst oder eine extrem lange Zeile mit über 50.000 Zeichen enthält, wird automatisch der „Großdatei-Modus“ aktiviert.\n• Eingeschränkte Funktionen: Um Verzögerungen oder OOM (Out of Memory) zu vermeiden, sind Zeilennummern, Rückgängig/Wiederholen, Zoomen per Zwei-Finger-Geste, die Darstellung von Sonderzeichen und die Statistik in diesem Modus deaktiviert.</string>
 
     <string name="help_section_immersive">Immersives Lesen</string>
     <string name="help_immersive_content">Menü → Immersives Lesen blendet alle Leisten aus und lässt nur den Text stehen. Wischen Sie nach links/rechts oder tippen Sie an die Seiten zum Blättern, ziehen Sie nach oben/unten zum Scrollen, tippen Sie in die Mitte für die Steuerung oder nutzen Sie die Lautstärketasten. Die dünne Linie unten zeigt den Fortschritt; Zurück oder die Schaltfläche beendet den Modus.</string>
@@ -326,7 +342,7 @@
     <string name="onboard_start">Loslegen</string>
 
     <string name="onboard_welcome_title">Willkommen bei PlainPad</string>
-    <string name="onboard_welcome_desc">Ein schlanker, reiner, offline arbeitender Plain-Text-Editor.\n\nKeine Werbung, kein Konto, keine Cloud-Synchronisierung. Alle Daten bleiben auf Ihrem Gerät.</string>
+    <string name="onboard_welcome_desc">Ein schlanker, reiner Plain-Text-Editor.\n\nKeine Werbung, kein Konto, keine Cloud-Synchronisierung. Alle Daten bleiben auf Ihrem Gerät.</string>
 
     <string name="onboard_tabs_title">Bearbeitung mit mehreren Tabs</string>
     <string name="onboard_tabs_desc">Tippen Sie auf + am Ende der Tab-Leiste, um einen neuen Tab zu erstellen.\n\nCursor- und Scrollposition werden beim Wechseln der Tabs gespeichert.\n\nTippen Sie auf ×, um zu schließen.</string>
@@ -395,7 +411,11 @@
     <string name="settings_allow_zalgo_hint">Wenn aus, werden gestapelte Kombizeichen begrenzt, um Layout- und Scrollverzögerungen zu vermeiden; gespeicherter Text bleibt unverändert</string>
 
     <string name="help_section_about">Über</string>
-    <string name="help_about_content">PlainPad soll schlank, rein, offline und werbefrei sein. Alle Daten bleiben lokal.\n\nUm die Version anzuzeigen oder PlainPad als Standard festzulegen, gehen Sie zu Menü → Über.</string>
+    <string name="help_section_new">Neu hinzugefügt</string>
+    <string name="help_section_binary">Binärvorschau</string>
+    <string name="help_binary_content">PlainPad prüft vor dem Öffnen auf Binärinhalt (NUL-Bytes oder ein hoher Anteil an Steuerzeichen). Binärdateien öffnen in einer schreibgeschützten Vorschau mit Hexdump und dekodierter Textvorschau anhand der erkannten Kodierung. Es werden bis zu 128 KB gelesen, die Hex-Ansicht zeigt bis zu 64 KB. Binärinhalt wird nie als Text gespeichert. UTF-16 mit BOM wird nicht fälschlich als binär erkannt.</string>
+    <string name="help_new_content">Versionscenter: Einstellungen → Versionen &amp; Downloads oder Mehr → Versionen &amp; Downloads. Liest die offizielle Versions-API und bietet GitHub-, Spiegel- und Lanzou-Kanäle.\n\nVerschlüsselung: Mehr → Aktuelle Datei verschlüsseln. AES-256-GCM; der Schlüssel wird nicht gespeichert und kann nicht wiederhergestellt werden.\n\nEntwurfsbox: Mehr → Entwurfsbox. Entwürfe werden etwa 2 Sekunden nach dem Tippen gesichert; die Statusleiste zeigt „Entwurf gesichert“.\n\nStatusleiste: Einstellungen → Bearbeiten → Statusanzeigen unten. Beliebig viele Zähler auswählbar.\n\nSchreibmaschinen-Ton: Mehr → Schreibmaschinen-Ton, standardmäßig aus.</string>
+    <string name="help_about_content">PlainPad soll schlank, rein und werbefrei sein. Alle Dokumente bleiben auf Ihrem Gerät. Bei der Updatesuche wird die Versions-API kontaktiert, beim Download der gewählte Kanal; Dokumentinhalte werden nie hochgeladen.\n\nUm die Version anzuzeigen oder PlainPad als Standard festzulegen, gehen Sie zu Menü → Über.</string>
 
     <!-- Large file / read-only -->
     <string name="large_file_mode">Großdatei-Modus</string>
@@ -525,6 +545,16 @@
 
     <!-- Developer Options Extension -->
     <string name="dev_section_app_info">App- &amp; Geräteinformationen</string>
+    <string name="dev_section_update">Updates &amp; Downloads</string>
+    <string name="dev_section_binary">Binärvorschau</string>
+    <string name="dev_binary_test">Binärerkennung testen</string>
+    <string name="dev_version_api">Versions-API-Diagnose</string>
+    <string name="dev_check_update">Jetzt nach Updates suchen</string>
+    <string name="dev_version_center">Versionscenter öffnen</string>
+    <string name="dev_clear_update">Update-Prüfung zurücksetzen</string>
+    <string name="dev_auto_update">Automatisch nach Updates suchen</string>
+    <string name="dev_typewriter">Schreibmaschinen-Ton</string>
+    <string name="dev_password_dialog">Passwortdialog testen</string>
     <string name="dev_app_info">App-Informationen</string>
     <string name="dev_device_info">Geräteinformationen</string>
 

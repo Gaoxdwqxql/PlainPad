@@ -217,6 +217,7 @@
     <string name="status_item_max_line">最大行幅</string>
     <string name="status_item_letters">英字</string>
     <string name="status_item_invisible">非表示文字</string>
+    <string name="status_draft_saved">下書きを保存済み</string>
 
     <!-- Special Chars -->
     <string name="insert_special_cd">特殊文字を挿入</string>
@@ -284,8 +285,23 @@
 
     <!-- Help -->
     <string name="menu_help">ヘルプ</string>
+    <string name="menu_typewriter">タイプライター音</string>
+    <string name="menu_check_update">アップデートを確認</string>
+    <string name="menu_versions">バージョンとダウンロード</string>
+    <string name="menu_drafts">下書き箱</string>
+    <string name="menu_auto_update">アップデートを自動確認</string>
+    <string name="typewriter_enabled">タイプライター音 ON</string>
+    <string name="typewriter_disabled">タイプライター音 OFF</string>
+    <string name="auto_update_enabled">毎日アップデートを確認します</string>
+    <string name="auto_update_disabled">自動確認をオフにしました</string>
+    <string name="update_checking">アップデートを確認中…</string>
+    <string name="update_new_title">新しいバージョンがあります</string>
+    <string name="update_new_message">%1$s\n\n現在のバージョン：%2$s</string>
+    <string name="update_view">表示</string>
+    <string name="update_latest">最新バージョンです</string>
+    <string name="update_failed">アップデートの確認に失敗しました</string>
     <string name="help_title">ヘルプ</string>
-    <string name="help_intro">PlainPad は軽量でシンプルなオフラインのプレーンテキストエディタです。以下はすべての機能のガイドです。戻る矢印をタップするか、戻るボタンを押して終了してください。</string>
+    <string name="help_intro">PlainPad は軽量でシンプルなプレーンテキストエディタです。以下はすべての機能のガイドです。戻る矢印をタップするか、戻るボタンを押して終了してください。</string>
 
     <string name="help_section_file">ファイル操作</string>
     <string name="help_file_content">• 新規作成: メニュー → 新規作成、またはタブバー末尾の + をタップ\n• 開く: メニュー → 開く… でシステムのファイルピッカーを使用\n• 保存: 上部バーの保存アイコン → 現在のファイルを保存\n• すべて保存: 名前付きの変更済みタブをすべて保存\n• 名前を付けて保存: 文字コードを選択してから保存場所を選択\n• タブを閉じる: タブの × をタップ、またはメニュー → タブを閉じる\n• 最近のファイル: メニュー → 最近のファイル（直近10件）\n• 既定に設定: メニュー → 既定のエディタに設定</string>
@@ -315,7 +331,7 @@
     <string name="help_eol_content">現在の改行コード形式（CRLF または LF）は、下部バーの文字コードの隣に表示されます。\n• Windows は CRLF（\\r\\n）を使用\n• Unix / macOS は LF（\\n）を使用\n\n下部バーの CRLF または LF のラベルをタップすると相互に変換でき、異なる OS 間での書式の問題を防げます。</string>
 
     <string name="help_section_large_file">大容量ファイルモード</string>
-    <string name="help_large_file_content">モバイル端末で快適に動作させるため、PlainPad は非常に大きなテキストを特別に処理します:\n• 読み込み上限: 最大20MB。超過分は切り捨てられ、通知が表示されます。\n• パフォーマンス保護: 1つのファイルが300万文字を超えるか、10,000文字を超える極端に長い行を含む場合、自動的に「大容量ファイルモード」に移行します。\n• 制限される機能: 遅延や OOM（メモリ不足）を防ぐため、このモードでは行番号、元に戻す/やり直し、ピンチズーム、特殊文字の表示、統計情報が無効になります。</string>
+    <string name="help_large_file_content">モバイル端末で快適に動作させるため、PlainPad は非常に大きなテキストを特別に処理します:\n• 読み込み上限: 最大20MB。超過分は切り捨てられ、通知が表示されます。\n• パフォーマンス保護: 1つのファイルが1000万文字を超えるか、50,000文字を超える極端に長い行を含む場合、自動的に「大容量ファイルモード」に移行します。\n• 制限される機能: 遅延や OOM（メモリ不足）を防ぐため、このモードでは行番号、元に戻す/やり直し、ピンチズーム、特殊文字の表示、統計情報が無効になります。</string>
 
     <string name="help_section_immersive">イマーシブ読書</string>
     <string name="help_immersive_content">メニュー → イマーシブ読書 ですべてのバーを隠し、本文だけを表示します。左右にスワイプするか端をタップしてページ送り、上下ドラッグでスクロール、中央タップで操作表示、音量キーでもページ送りできます。下部の細い線が読書位置を示します。戻るボタンか終了ボタンで解除します。</string>
@@ -326,7 +342,7 @@
     <string name="onboard_start">はじめる</string>
 
     <string name="onboard_welcome_title">PlainPad へようこそ</string>
-    <string name="onboard_welcome_desc">軽量でシンプルなオフラインのプレーンテキストエディタです。\n\n広告、アカウント、クラウド同期はありません。すべてのデータは端末内に保存されます。</string>
+    <string name="onboard_welcome_desc">軽量でシンプルなプレーンテキストエディタです。\n\n広告、アカウント、クラウド同期はありません。すべてのデータは端末内に保存されます。</string>
 
     <string name="onboard_tabs_title">マルチタブ編集</string>
     <string name="onboard_tabs_desc">タブバー末尾の + をタップして新しいタブを作成します。\n\nタブを切り替えると、カーソルとスクロール位置が保存されます。\n\n× をタップして閉じます。</string>
@@ -395,7 +411,11 @@
     <string name="settings_allow_zalgo_hint">オフにすると連続する結合文字を制限し、レイアウトやスクロールの遅延を防ぎます。保存内容は変更されません</string>
 
     <string name="help_section_about">PlainPad について</string>
-    <string name="help_about_content">PlainPad は軽量でシンプル、オフラインで広告のないアプリを目指しています。すべてのデータは端末内に保持されます。\n\nバージョンの確認や既定のアプリへの設定は、メニュー → PlainPad について から行えます。</string>
+    <string name="help_section_new">最近の新機能</string>
+    <string name="help_section_binary">バイナリプレビュー</string>
+    <string name="help_binary_content">ファイルを開く前にバイナリ内容（NUL バイトや制御文字の割合が高い場合）を判定します。バイナリファイルは読み取り専用のプレビューで開き、16 進ダンプと検出エンコーディングによるデコードプレビューを切り替えられます。最大 128KB を読み込み、16 進表示は最大 64KB です。バイナリ内容をテキストとして保存することはありません。BOM 付き UTF-16 は誤判定しません。</string>
+    <string name="help_new_content">バージョンセンター：設定 → バージョンとダウンロード、またはその他 → バージョンとダウンロード。公式 API を読み、GitHub・ミラー・Lanzou を提供します。\n\n暗号化：その他 → 現在のファイルを暗号化。AES-256-GCM、キーは保存されず、忘れると復元できません。\n\n下書き箱：その他 → 下書き箱。入力停止から約2秒後に保存され、ステータスバーに「下書きを保存済み」と表示されます。\n\nステータスバー：設定 → 編集 → 下部ステータス表示項目。任意の組み合わせを選択できます。\n\nタイプライター音：その他 → タイプライター音、初期状態はオフです。</string>
+    <string name="help_about_content">PlainPad は軽量でシンプル、広告のないアプリを目指しています。文書はすべて端末内に保存されます。アップデート確認時はバージョン API、ダウンロード時は選択したチャネルにのみ接続し、文書内容は送信しません。\n\nバージョンの確認や既定のアプリへの設定は、メニュー → PlainPad について から行えます。</string>
 
     <!-- Large file / read-only -->
     <string name="large_file_mode">大容量ファイルモード</string>
@@ -525,6 +545,16 @@
 
     <!-- Developer Options Extension -->
     <string name="dev_section_app_info">アプリとデバイス情報</string>
+    <string name="dev_section_update">アップデートとダウンロード</string>
+    <string name="dev_section_binary">バイナリプレビュー</string>
+    <string name="dev_binary_test">バイナリ判定テスト</string>
+    <string name="dev_version_api">バージョン API 診断</string>
+    <string name="dev_check_update">今すぐアップデートを確認</string>
+    <string name="dev_version_center">バージョンセンターを開く</string>
+    <string name="dev_clear_update">アップデート確認の制限を解除</string>
+    <string name="dev_auto_update">アップデートを自動確認</string>
+    <string name="dev_typewriter">タイプライター音</string>
+    <string name="dev_password_dialog">パスワードダイアログのテスト</string>
     <string name="dev_app_info">アプリ情報</string>
     <string name="dev_device_info">デバイス情報</string>
 

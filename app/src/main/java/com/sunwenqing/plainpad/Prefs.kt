@@ -40,6 +40,21 @@ class Prefs(context: Context) {
         get() = sp.getInt(KEY_FONT, 16)
         set(v) = sp.edit { putInt(KEY_FONT, v) }
 
+    /** 输入时播放轻量打字机音效 */
+    var typewriterSound: Boolean
+        get() = sp.getBoolean("typewriter_sound", false)
+        set(v) = sp.edit { putBoolean("typewriter_sound", v) }
+
+    /** 是否每天自动检查一次更新 */
+    var autoCheckUpdates: Boolean
+        get() = sp.getBoolean("auto_check_updates", true)
+        set(v) = sp.edit { putBoolean("auto_check_updates", v) }
+
+    /** 上次检查更新的时间，用于自动检查节流 */
+    var lastUpdateCheckAt: Long
+        get() = sp.getLong("last_update_check_at", 0L)
+        set(v) = sp.edit { putLong("last_update_check_at", v) }
+
     var wrap: Boolean
         get() = sp.getBoolean(KEY_WRAP, true)
         set(v) = sp.edit { putBoolean(KEY_WRAP, v) }
@@ -135,6 +150,11 @@ class Prefs(context: Context) {
             ?: "chars_space,lines"
         set(v) = sp.edit { putString(KEY_STATUS_BAR_ITEMS, v) }
 
+    /** 上次已提示过的崩溃日志时间，避免同一份日志每次启动都弹 */
+    var lastCrashSeenAt: Long
+        get() = sp.getLong("last_crash_seen_at", 0L)
+        set(v) = sp.edit { putLong("last_crash_seen_at", v) }
+
     // ---------------- 自动保存 ----------------
 
     var autoSaveEnabled: Boolean
@@ -180,12 +200,15 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("eink_optimize", true)
         set(value) = sp.edit().putBoolean("eink_optimize", value).apply()
 
-    /** “更多”菜单里被隐藏的项；空集合表示全部显示 */
+    /** “更多”菜单里被隐藏的项；首次使用默认隐藏部分高级项 */
     var hiddenMoreMenuItems: Set<String>
-        get() = sp.getString("hidden_more_menu", "").orEmpty()
-            .split(',')
-            .filter { it.isNotBlank() }
-            .toSet()
+        get() {
+            val raw = sp.getString("hidden_more_menu", null)
+                ?: return MoreMenuCatalog.DEFAULT_HIDDEN
+            return raw.split(',')
+                .filter { it.isNotBlank() }
+                .toSet()
+        }
         set(value) = sp.edit {
             putString("hidden_more_menu", value.sorted().joinToString(","))
         }

@@ -14,9 +14,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.sunwenqing.plainpad.databinding.ActivityDeveloperOptionsBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -45,6 +49,8 @@ class DeveloperOptionsActivity : EinkActivity() {
 
         setupShortcutSection()
         setupAppInfoSection()
+        setupVersionSection()
+        setupBinarySection()
         setupStorageSection()
         setupCrashSection()
         setupTestDocSection()
@@ -136,6 +142,68 @@ class DeveloperOptionsActivity : EinkActivity() {
         sb.append("Locale: ").append(Locale.getDefault().toLanguageTag()).append('\n')
 
         showCopyDialog(getString(R.string.dev_device_info), sb.toString())
+    }
+
+    // ---------------- 更新与下载 ----------------
+
+    private fun setupVersionSection() {
+        binding.rowDevVersionApi.setOnClickListener { showVersionApiDiagnostics() }
+        binding.rowDevClearUpdate.setOnClickListener {
+            prefs.lastUpdateCheckAt = 0L
+            AppTips.showShort(this, R.string.dev_action_done)
+        }
+    }
+
+    private fun showVersionApiDiagnostics() {
+        lifecycleScope.launch {
+            val releases = withContext(Dispatchers.IO) { VersionCatalog.fetch() }
+            if (isFinishing || isDestroyed) return@launch
+            if (releases.isNullOrEmpty()) {
+                AppTips.showShort(this@DeveloperOptionsActivity, "版本 API 无响应")
+                return@launch
+            }
+
+            val latest = VersionCatalog.latestOfficial(releases)
+            val sb = StringBuilder()
+            sb.append("endpoint: ").append(VersionCatalog.API_RELEASES).append('\n')
+            sb.append("current: ").append(BuildConfig.VERSION_NAME).append('\n')
+            sb.append("count: ").append(releases.size).append('\n')
+            sb.append("latest: ").append(latest?.version ?: "none").append('\n')
+            sb.append("latest sha: ").append(latest?.sha256 ?: "none").append('\n')
+            sb.append("latest note: ").append(latest?.note ?: "none").append("\n\n")
+
+            releases.take(5).forEach { v ->
+                sb.append("v").append(v.version)
+                if (v.pre) sb.append(" [pre]")
+                sb.append("  mirror=").append(v.mirror)
+                sb.append("  sha=").append(v.sha256.take(12)).append("…")
+                sb.append('\n')
+            }
+            showCopyDialog(getString(R.string.dev_version_api), sb.toString(), monospace = true)
+        }
+    }
+
+    // ---------------- 二进制预览 ----------------
+
+    private fun setupBinarySection() {
+        binding.rowDevBinaryTest.setOnClickListener {
+            val cases = listOf(
+                "普通 UTF-8 文本" to "PlainPad 纯文本\n第二行".toByteArray(Charsets.UTF_8),
+                "含 NUL 的二进制" to byteArrayOf(0x50, 0x4B, 0x00, 0x04, 0x01),
+                "控制字符占一半" to ByteArray(100) { if (it % 2 == 0) 0x01 else 0x02 },
+                "UTF-16 BOM 文本" to byteArrayOf(0xFF.toByte(), 0xFE.toByte(), 0x41, 0x00, 0x42, 0x00),
+                "空文件" to ByteArray(0)
+            )
+            val sb = StringBuilder()
+            sb.append("规则：含 NUL 字节，或控制字符比例 >= 10% 判为二进制；UTF-16 文本除外。\n\n")
+            cases.forEach { (name, bytes) ->
+                sb.append(name)
+                    .append("：")
+                    .append(if (EditorFileIO.isBinary(bytes)) "二进制" else "文本")
+                    .append("（").append(bytes.size).append(" bytes）\n")
+            }
+            showCopyDialog(getString(R.string.dev_binary_test), sb.toString(), monospace = true)
+        }
     }
 
     // ---------------- 存储与内存 ----------------

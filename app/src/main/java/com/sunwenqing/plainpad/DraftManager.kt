@@ -106,6 +106,10 @@ object DraftManager {
         }
     }
 
+    /** 当前标签是否已有崩溃备份 */
+    fun exists(context: Context, draftId: String): Boolean =
+        File(draftsDir(context), draftId + TEXT_EXT).exists()
+
     fun listAll(context: Context): List<DraftInfo> {
         val dir = draftsDir(context)
         if (!dir.exists()) return emptyList()

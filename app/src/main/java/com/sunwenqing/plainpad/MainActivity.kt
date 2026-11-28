@@ -87,7 +87,7 @@ class MainActivity : EinkActivity() {
     private var skipIconSwitchOnce = false
     private var currentEol = "LF"
 
-    private val LARGE_FILE_THRESHOLD = 3_000_000
+    private val LARGE_FILE_THRESHOLD = 10_000_000
 
     private var isLargeFileMode = false
     private var lastEinkMode = false
@@ -265,6 +265,9 @@ class MainActivity : EinkActivity() {
         uiReady = true
 
         binding.root.postDelayed({ onStartupChecks() }, 600L)
+        binding.root.postDelayed({
+            if (!isFinishing && !isDestroyed) UpdateChecker.check(this, prefs, manual = false)
+        }, 2500L)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -372,6 +375,7 @@ class MainActivity : EinkActivity() {
             immersiveController.release()
         }
         cancelDraftSave()
+        TypewriterSound.release()
         if (uiReady && ::undoManager.isInitialized) {
             undoManager.release()
         }
@@ -421,6 +425,11 @@ class MainActivity : EinkActivity() {
         binding.editor.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {
+                if (!suppressWatcher && !isLargeFileMode && c > 0 &&
+                    prefs.typewriterSound && currentDoc()?.isReadOnly != true
+                ) {
+                    TypewriterSound.play()
+                }
                 // 编辑时让书签偏移跟随文本增删移动
                 if (!suppressWatcher && !isLargeFileMode) {
                     currentDoc()?.let { adjustBookmarks(it, a, b, c) }
@@ -637,7 +646,10 @@ class MainActivity : EinkActivity() {
                 current.scrollY = binding.editor.scrollY
             }
             lifecycleScope.launch(Dispatchers.IO) {
-                DraftManager.save(this@MainActivity, current)
+                val saved = DraftManager.save(this@MainActivity, current)
+                if (saved) withContext(Dispatchers.Main) {
+                    if (!isFinishing && !isDestroyed) triggerStatusUpdate()
+                }
             }
         }
         draftRunnable = r
@@ -653,7 +665,10 @@ class MainActivity : EinkActivity() {
         if (doc.isReadOnly || isLargeFileMode || doc.encrypted) return
         if (!doc.isDirty) return
         lifecycleScope.launch(Dispatchers.IO) {
-            DraftManager.save(this@MainActivity, doc)
+            val saved = DraftManager.save(this@MainActivity, doc)
+            if (saved) withContext(Dispatchers.Main) {
+                if (!isFinishing && !isDestroyed) triggerStatusUpdate()
+            }
         }
     }
 
@@ -673,11 +688,12 @@ class MainActivity : EinkActivity() {
 
     /** @return true 表示弹出了崩溃提示（草稿检查交给弹窗关闭回调） */
     private fun checkCrashesOnStartup(): Boolean {
-        val files = CrashLogger.list(this)
+        val files = CrashLogger.list(this).filter { it.lastModified() > prefs.lastCrashSeenAt }
         if (files.isEmpty()) return false
 
         val latest = SimpleDateFormat("MM-dd HH:mm", Locale.getDefault())
             .format(Date(files.first().lastModified()))
+        prefs.lastCrashSeenAt = System.currentTimeMillis()
 
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.crash_title)
@@ -771,7 +787,82 @@ class MainActivity : EinkActivity() {
         refreshTabBar()
         loadDocIntoEditor(documents[currentIndex])
         refreshCurrentView()
+        DraftManager.clearAll(this)
         showTip(getString(R.string.draft_recovery_restored, restored))
+    }
+
+    private fun showDraftsDialog() {
+        val drafts = DraftManager.listAll(this)
+        if (drafts.isEmpty()) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.menu_drafts)
+                .setMessage("暂无草稿。\n\n编辑未保存的内容时会自动备份，崩溃后可在这里恢复。")
+                .setPositiveButton(R.string.close, null)
+                .show()
+            return
+        }
+
+        val format = SimpleDateFormat("MM-dd HH:mm", Locale.getDefault())
+        val labels = drafts.map { d ->
+            "${d.displayName}\n${format.format(Date(d.savedAt))}"
+        }.toTypedArray()
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.menu_drafts)
+            .setItems(labels) { _, which ->
+                restoreDraft(drafts[which])
+            }
+            .setNeutralButton(R.string.dev_clear_drafts) { _, _ ->
+                DraftManager.clearAll(this)
+                showTip(getString(R.string.dev_action_done))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun restoreDraft(draft: DraftInfo) {
+        val loaded = DraftManager.load(this, draft.draftId) ?: run {
+            showTip(getString(R.string.draft_recovery_nothing))
+            return
+        }
+        val (info, text) = loaded
+        saveCurrentToDoc()
+
+        val existingIdx = documents.indexOfFirst { it.draftId == info.draftId }
+        if (existingIdx >= 0) {
+            val doc = documents[existingIdx]
+            doc.text = text
+            doc.selStart = info.selStart.coerceIn(0, text.length)
+            doc.selEnd = info.selEnd.coerceIn(0, text.length)
+            doc.scrollY = info.scrollY
+            doc.hasBom = info.hasBom
+            doc.bookmarks = info.bookmarks
+            doc.isDirty = true
+            if (existingIdx == currentIndex) loadDocIntoEditor(doc)
+        } else {
+            val doc = OpenDocument(
+                uri = info.uri?.let { Uri.parse(it) },
+                displayName = info.displayName,
+                encoding = info.encoding,
+                text = text,
+                selStart = info.selStart.coerceIn(0, text.length),
+                selEnd = info.selEnd.coerceIn(0, text.length),
+                scrollY = info.scrollY,
+                isReadOnly = info.isReadOnly,
+                isDirty = true,
+                hasBom = info.hasBom,
+                bookmarks = info.bookmarks,
+                draftId = info.draftId
+            )
+            documents.add(doc)
+            currentIndex = documents.size - 1
+            loadDocIntoEditor(doc)
+        }
+
+        DraftManager.delete(this, info.draftId)
+        refreshTabBar()
+        refreshCurrentView()
+        showTip(getString(R.string.draft_recovery_restored, 1))
     }
 
     // ---------------- 文档管理 ----------------
@@ -926,14 +1017,14 @@ class MainActivity : EinkActivity() {
             if (doc.text[i] == '\n') {
                 maxLineLength = maxOf(maxLineLength, currentLineLength)
                 currentLineLength = 0
-                if (maxLineLength > 10000) break
+                if (maxLineLength > 50_000) break
             } else {
                 currentLineLength++
             }
         }
         maxLineLength = maxOf(maxLineLength, currentLineLength)
 
-        val isLarge = doc.chunkedSource != null || isLargeLen || maxLineLength > 10000
+        val isLarge = doc.chunkedSource != null || isLargeLen || maxLineLength > 50_000
         isLargeFileMode = isLarge
 
         applyWrap(if (isLarge) false else prefs.wrap)
@@ -1190,6 +1281,18 @@ class MainActivity : EinkActivity() {
                 if (encrypted) {
                     hideLoading()
                     promptEncryptedOpen(uri, name)
+                    return@launch
+                }
+
+                // 二进制文件不做文本编辑，交给只读预览页
+                val binary = withContext(Dispatchers.IO) {
+                    EditorFileIO.isBinary(contentResolver, uri)
+                }
+                if (binary) {
+                    hideLoading()
+                    prefs.addRecentFile(uri, name)
+                    showTip("检测到二进制文件，已打开只读预览")
+                    BinaryViewerActivity.start(this@MainActivity, uri, name)
                     return@launch
                 }
 
@@ -1660,10 +1763,33 @@ class MainActivity : EinkActivity() {
             "goto_line" to { showGotoLine() },
             "tools" to { showToolsMenu() },
             "bookmarks" to { showBookmarks() },
+            "drafts" to { showDraftsDialog() },
             "encrypt" to { toggleFileEncryption() },
             "remove_encryption" to { toggleFileEncryption() },
             "immersive" to { applyImmersive(true) },
             "default_apps" to { openDefaultAppsSettings() },
+            "typewriter" to {
+                prefs.typewriterSound = !prefs.typewriterSound
+                showTip(
+                    getString(
+                        if (prefs.typewriterSound) R.string.typewriter_enabled
+                        else R.string.typewriter_disabled
+                    )
+                )
+            },
+            "check_update" to { UpdateChecker.check(this, prefs, manual = true) },
+            "versions" to {
+                VersionDownloadDialog.showVersionCenter(this, BuildConfig.VERSION_NAME)
+            },
+            "auto_update" to {
+                prefs.autoCheckUpdates = !prefs.autoCheckUpdates
+                showTip(
+                    getString(
+                        if (prefs.autoCheckUpdates) R.string.auto_update_enabled
+                        else R.string.auto_update_disabled
+                    )
+                )
+            },
             "help" to { startActivity(Intent(this, HelpActivity::class.java)) },
             "about" to { startActivity(Intent(this, AboutActivity::class.java)) }
         )
@@ -1883,10 +2009,19 @@ class MainActivity : EinkActivity() {
     /** 光标所在视觉行的行首偏移 */
     private fun currentLineStartOffset(): Int? {
         val editor = binding.editor
-        val len = editor.text?.length ?: return null
-        val layout = editor.layout ?: return null
-        val cursor = editor.selectionEnd.coerceIn(0, len)
-        return layout.getLineStart(layout.getLineForOffset(cursor))
+        val text = editor.text ?: return null
+        val cursor = editor.selectionEnd.coerceIn(0, text.length)
+        return logicalLineStart(text, cursor)
+    }
+
+    /**
+     * 书签以“逻辑行”为准，而不是 Layout 的视觉行。
+     * 自动换行时同一逻辑行可能占多个视觉行，但只应存一个行首偏移。
+     */
+    private fun logicalLineStart(text: CharSequence, offset: Int): Int {
+        var i = offset.coerceIn(0, text.length)
+        while (i > 0 && text[i - 1] != '\n') i--
+        return i
     }
 
     private fun showBookmarks() {
@@ -1897,12 +2032,15 @@ class MainActivity : EinkActivity() {
         }
         val text = binding.editor.text ?: return
         val layout = binding.editor.layout ?: return
-
-        val offsets = doc.bookmarks.sorted()
+        val offsets = doc.bookmarks
+            .map { logicalLineStart(text, it) }
+            .distinct()
+            .sorted()
+        if (offsets != doc.bookmarks) doc.bookmarks = offsets
         val lines = IntArray(offsets.size)
         val previews = Array(offsets.size) { "" }
         offsets.forEachIndexed { i, off ->
-            val safe = off.coerceIn(0, text.length)
+            val safe = logicalLineStart(text, off)
             lines[i] = layout.getLineForOffset(safe) + 1
             previews[i] = linePreview(text, safe)
         }
@@ -1949,26 +2087,30 @@ class MainActivity : EinkActivity() {
         toggleBookmarkAt(offset)
     }
 
-    /** 书签槽点击：切换被点那一行的书签，不移动光标 */
+    /** 书签槽点击：切换被点那一行所属的逻辑行书签，不移动光标 */
     private fun toggleBookmarkAtLine(line: Int) {
         if (isLargeFileMode) {
             showTip(getString(R.string.large_file_feature_disabled))
             return
         }
         val layout = binding.editor.layout ?: return
+        val text = binding.editor.text ?: return
         if (line !in 0 until layout.lineCount) return
-        toggleBookmarkAt(layout.getLineStart(line))
+        val visualStart = layout.getLineStart(line)
+        toggleBookmarkAt(logicalLineStart(text, visualStart))
     }
 
     private fun toggleBookmarkAt(offset: Int) {
         val doc = currentDoc() ?: return
+        val text = binding.editor.text ?: return
+        val lineStart = logicalLineStart(text, offset)
         val list = doc.bookmarks.toMutableList()
-        val removed = list.remove(offset)
+        val removed = list.remove(lineStart)
         if (!removed) {
-            list.add(offset)
+            list.add(lineStart)
             list.sort()
         }
-        doc.bookmarks = list
+        doc.bookmarks = list.distinct()
         refreshBookmarkMarkers()
         scheduleDraftSave()
         showTip(getString(if (removed) R.string.bookmark_removed else R.string.bookmark_added))
@@ -1987,14 +2129,19 @@ class MainActivity : EinkActivity() {
     private fun refreshBookmarkMarkers() {
         val doc = currentDoc()
         val layout = binding.editor.layout
-        if (doc == null || isLargeFileMode || layout == null) {
+        val text = binding.editor.text
+        if (doc == null || isLargeFileMode || layout == null || text == null) {
             binding.editor.setBookmarkedLines(emptySet())
             updateBookmarkButtonState()
             return
         }
-        val len = binding.editor.text?.length ?: 0
-        val lines = doc.bookmarks
-            .filter { it in 0..len }
+        val normalized = doc.bookmarks
+            .map { logicalLineStart(text, it) }
+            .distinct()
+            .sorted()
+        if (normalized != doc.bookmarks) doc.bookmarks = normalized
+        val lines = normalized
+            .filter { it in 0..text.length }
             .map { layout.getLineForOffset(it) }
             .toSet()
         binding.editor.setBookmarkedLines(lines)
@@ -2012,20 +2159,23 @@ class MainActivity : EinkActivity() {
         )
     }
 
-    /** 文本增删后修正书签偏移：编辑点之前不动，落在删除区间内的收拢到编辑点 */
+    /** 文本增删后修正书签偏移，再统一归一到逻辑行首 */
     private fun adjustBookmarks(doc: OpenDocument, start: Int, before: Int, count: Int) {
         if (doc.bookmarks.isEmpty()) return
+        val text = binding.editor.text ?: return
         val delta = count - before
         val updated = ArrayList<Int>(doc.bookmarks.size)
         for (b in doc.bookmarks) {
             val nb = when {
-                b <= start -> b
+                b < start -> b
+                b == start -> start + count
                 b < start + before -> start
                 else -> b + delta
             }
-            if (nb !in updated) updated.add(nb)
+            val lineStart = logicalLineStart(text, nb)
+            if (lineStart !in updated) updated.add(lineStart)
         }
-        doc.bookmarks = updated
+        doc.bookmarks = updated.sorted()
     }
 
     private fun showStats() {
@@ -2562,15 +2712,27 @@ class MainActivity : EinkActivity() {
 
     private fun showLoading() {
         binding.tvLoadingText.text = getString(R.string.loading_large_file)
-        binding.loadingOverlay.alpha = 0f
-        binding.loadingOverlay.visibility = View.VISIBLE
-        binding.loadingOverlay.animate().alpha(1f).setDuration(200).start()
+        // 上一次隐藏动画可能还没结束，先取消，避免它的 end action 把新加载层又藏起来
+        binding.loadingOverlay.animate().cancel()
+        if (binding.loadingOverlay.visibility != View.VISIBLE) {
+            binding.loadingOverlay.alpha = 0f
+            binding.loadingOverlay.visibility = View.VISIBLE
+            binding.loadingOverlay.animate().alpha(1f).setDuration(200).start()
+        } else if (binding.loadingOverlay.alpha < 1f) {
+            binding.loadingOverlay.animate().alpha(1f).setDuration(200).start()
+        }
     }
 
     private fun hideLoading() {
+        binding.loadingOverlay.animate().cancel()
         if (binding.loadingOverlay.visibility == View.VISIBLE) {
             binding.loadingOverlay.animate().alpha(0f).setDuration(200)
-                .withEndAction { binding.loadingOverlay.visibility = View.GONE }
+                .withEndAction {
+                    // 如果 end action 执行前又调用了 showLoading，则不能把新层隐藏
+                    if (binding.loadingOverlay.alpha == 0f) {
+                        binding.loadingOverlay.visibility = View.GONE
+                    }
+                }
                 .start()
         }
     }

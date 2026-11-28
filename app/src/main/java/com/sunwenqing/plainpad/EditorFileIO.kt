@@ -132,6 +132,26 @@ object EditorFileIO {
         return TextCodec.detectEncoding(sample)
     }
 
+    /** 粗判是否为二进制文件；UTF-16 文本允许 NUL 字节。 */
+    fun isBinary(cr: ContentResolver, uri: Uri): Boolean {
+        val sample = readSample(cr, uri) ?: return false
+        return isBinary(sample)
+    }
+
+    fun isBinary(bytes: ByteArray): Boolean {
+        if (bytes.isEmpty()) return false
+        val encoding = TextCodec.detectEncoding(bytes)
+        if (encoding.startsWith("UTF-16")) return false
+
+        var controls = 0
+        for (b in bytes) {
+            val v = b.toInt() and 0xFF
+            if (v == 0) return true
+            if (v < 0x09 || (v in 0x0E..0x1F) || v == 0x7F) controls++
+        }
+        return controls * 100 / bytes.size >= 10
+    }
+
     private fun readSample(cr: ContentResolver, uri: Uri): ByteArray? {
         return try {
             cr.openInputStream(uri)?.use { input ->

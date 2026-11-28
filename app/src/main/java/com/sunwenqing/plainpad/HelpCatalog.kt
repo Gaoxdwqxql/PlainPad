@@ -28,10 +28,12 @@ object HelpCatalog {
         HelpSection("encoding", R.string.help_section_encoding, R.string.help_encoding_content),
         HelpSection("eol", R.string.help_section_eol, R.string.help_eol_content),
         HelpSection("large_file", R.string.help_section_large_file, R.string.help_large_file_content),
+        HelpSection("binary", R.string.help_section_binary, R.string.help_binary_content),
         HelpSection("immersive", R.string.help_section_immersive, R.string.help_immersive_content),
         HelpSection("bookmarks", R.string.help_section_bookmarks, R.string.help_bookmarks_content),
         HelpSection("bom", R.string.help_section_bom, R.string.help_bom_content),
         HelpSection("crash", R.string.help_section_crash, R.string.help_crash_content),
+        HelpSection("new", R.string.help_section_new, R.string.help_new_content),
         HelpSection("about", R.string.help_section_about, R.string.help_about_content)
     )
 }

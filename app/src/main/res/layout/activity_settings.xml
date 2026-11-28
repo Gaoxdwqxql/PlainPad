@@ -453,83 +453,31 @@
                                 android:textSize="13sp" />
 
                             <LinearLayout
+                                android:id="@+id/rowStatusBarItems"
+                                android:tag="search:status_bar"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:paddingHorizontal="8dp"
-                                android:paddingBottom="8dp">
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:paddingHorizontal="16dp"
+                                android:paddingVertical="12dp"
+                                android:background="?attr/selectableItemBackground">
 
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbCharsSpace"
-                                    android:layout_width="match_parent"
+                                <TextView
+                                    android:id="@+id/tvStatusBarItemsValue"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_chars_space"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
+                                    android:layout_weight="1"
+                                    android:textColor="?android:attr/textColorSecondary"
+                                    android:textSize="14sp" />
 
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbCharsNoSpace"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_chars_nospace"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbWords"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_words"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbLines"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_lines"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbNonEmptyLines"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_nonempty_lines"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbMaxLine"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_max_line"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbLetters"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_letters"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
-
-                                <com.google.android.material.checkbox.MaterialCheckBox
-                                    android:id="@+id/cbInvisible"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:minHeight="40dp"
-                                    android:text="@string/status_item_invisible"
-                                    android:textColor="?attr/colorOnSurface"
-                                    android:textSize="15sp" />
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_marginStart="8dp"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:contentDescription="@null"
+                                    app:tint="?android:attr/textColorSecondary" />
                             </LinearLayout>
 
                         </LinearLayout>
@@ -1605,6 +1553,39 @@ android:id="@+id/rowEditorTheme"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:text="@string/settings_more_menu"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textSize="16sp" />
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_chevron_right"
+                                    android:contentDescription="@null"
+                                    app:tint="?android:attr/textColorSecondary" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginStart="16dp"
+                                android:background="?attr/colorOutlineVariant" />
+
+                            <LinearLayout
+                                android:id="@+id/rowVersionCenter"
+                                android:tag="search:version_center"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:paddingHorizontal="16dp"
+                                android:paddingVertical="16dp"
+                                android:background="?attr/selectableItemBackground">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/menu_versions"
                                     android:textColor="?attr/colorOnSurface"
                                     android:textSize="16sp" />
 

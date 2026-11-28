@@ -20,13 +20,31 @@ object MoreMenuCatalog {
         MoreMenuItem("goto_line", R.string.menu_goto_line),
         MoreMenuItem("tools", R.string.menu_tools),
         MoreMenuItem("bookmarks", R.string.menu_bookmarks),
+        MoreMenuItem("drafts", R.string.menu_drafts),
         MoreMenuItem("encrypt", R.string.menu_encrypt_file),
         MoreMenuItem("remove_encryption", R.string.menu_remove_encryption),
         MoreMenuItem("immersive", R.string.menu_immersive),
         MoreMenuItem("default_apps", R.string.menu_default),
+        MoreMenuItem("typewriter", R.string.menu_typewriter),
+        MoreMenuItem("check_update", R.string.menu_check_update),
+        MoreMenuItem("versions", R.string.menu_versions),
+        MoreMenuItem("auto_update", R.string.menu_auto_update),
         MoreMenuItem("help", R.string.menu_help),
         MoreMenuItem("about", R.string.menu_about)
     )
 
     val keys: Set<String> = ALL.mapTo(LinkedHashSet()) { it.key }
+
+    /** 新安装默认隐藏的高级项，保持更多菜单简短。 */
+    val DEFAULT_HIDDEN: Set<String> = linkedSetOf(
+        "open_folder",
+        "reopen_encoding",
+        "close_tab",
+        "goto_line",
+        "default_apps",
+        "typewriter",
+        "check_update",
+        "auto_update",
+        "help"
+    )
 }

@@ -15,7 +15,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.sunwenqing.plainpad.databinding.ActivitySettingsBinding
@@ -30,8 +29,6 @@ class SettingsActivity : EinkActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var prefs: Prefs
-
-    private var suppressStatusListener = false
 
     private var editingExpanded = true
     private var saveExpanded = true
@@ -118,7 +115,7 @@ class SettingsActivity : EinkActivity() {
         updateEditorThemeLabel()
         updateEditorFontLabel()
         updatePlusHint(prefs.plusReuseEmpty)
-        syncStatusBarCheckboxes()
+        syncStatusBarItemsLabel()
         syncAutoSaveUI()
         updateThemeColorLabel()
         updateLanguageLabel()
@@ -520,6 +517,9 @@ class SettingsActivity : EinkActivity() {
             exportIniLauncher.launch(getString(R.string.ini_export_file_name))
         }
         binding.rowMoreMenu.setOnClickListener { showMoreMenuSettings() }
+        binding.rowVersionCenter.setOnClickListener {
+            VersionDownloadDialog.showVersionCenter(this, BuildConfig.VERSION_NAME)
+        }
         binding.rowAbout.setOnClickListener {
             startActivity(Intent(this, AboutActivity::class.java))
         }
@@ -566,7 +566,7 @@ class SettingsActivity : EinkActivity() {
                 }
             dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL)
                 .setOnClickListener {
-                    prefs.hiddenMoreMenuItems = emptySet()
+                    prefs.hiddenMoreMenuItems = MoreMenuCatalog.DEFAULT_HIDDEN
                     dialog.dismiss()
                 }
         }
@@ -676,45 +676,50 @@ class SettingsActivity : EinkActivity() {
         binding.tvPlusHint.text = getString(if (reuse) R.string.plus_reuse_empty else R.string.plus_always_new)
     }
 
-    private fun statusBoxes(): Array<Pair<MaterialCheckBox, String>> = arrayOf(
-        binding.cbCharsSpace to "chars_space",
-        binding.cbCharsNoSpace to "chars_nospace",
-        binding.cbWords to "words",
-        binding.cbLines to "lines",
-        binding.cbNonEmptyLines to "nonempty_lines",
-        binding.cbMaxLine to "max_line",
-        binding.cbLetters to "letters",
-        binding.cbInvisible to "invisible"
-    )
-
     private fun setupStatusBarItems() {
-        syncStatusBarCheckboxes()
-        statusBoxes().forEach { (cb, id) ->
-            cb.setOnCheckedChangeListener { _, checked ->
-                if (suppressStatusListener) return@setOnCheckedChangeListener
-                onStatusItemChanged(id, checked)
+        syncStatusBarItemsLabel()
+        binding.rowStatusBarItems.setOnClickListener { showStatusBarItemsDialog() }
+    }
+
+    private fun showStatusBarItemsDialog() {
+        val current = StatusBarItemCatalog.parse(prefs.statusBarItems)
+        val checked = BooleanArray(StatusBarItemCatalog.ALL.size) { i ->
+            StatusBarItemCatalog.ALL[i].key in current
+        }
+        val labels = StatusBarItemCatalog.ALL
+            .map { getString(it.titleRes) }
+            .toTypedArray()
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.settings_status_bar)
+            .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                checked[which] = isChecked
             }
-        }
+            .setPositiveButton(R.string.ok) { _, _ ->
+                val selected = StatusBarItemCatalog.ALL
+                    .filterIndexed { i, _ -> checked[i] }
+                    .map { it.key }
+                if (selected.isEmpty()) {
+                    AppTips.showShort(this, R.string.settings_more_menu_keep_one)
+                } else {
+                    prefs.statusBarItems = selected.joinToString(",")
+                    syncStatusBarItemsLabel()
+                }
+            }
+            .setNeutralButton(R.string.settings_more_menu_reset) { _, _ ->
+                prefs.statusBarItems = StatusBarItemCatalog.DEFAULT_KEYS
+                syncStatusBarItemsLabel()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
-    private fun onStatusItemChanged(id: String, checked: Boolean) {
-        val current = prefs.statusBarItems.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
-        if (checked) {
-            if (current.contains(id)) return
-            current.add(id)
-            while (current.size > 2) current.removeAt(0)
-        } else {
-            current.remove(id)
-        }
-        prefs.statusBarItems = current.joinToString(",")
-        syncStatusBarCheckboxes()
-    }
-
-    private fun syncStatusBarCheckboxes() {
-        suppressStatusListener = true
-        val current = prefs.statusBarItems.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        statusBoxes().forEach { (cb, id) -> cb.isChecked = current.contains(id) }
-        suppressStatusListener = false
+    private fun syncStatusBarItemsLabel() {
+        val selected = StatusBarItemCatalog.titles(
+            StatusBarItemCatalog.parse(prefs.statusBarItems)
+        )
+        binding.tvStatusBarItemsValue.text = selected
+            .joinToString(" · ") { getString(it.titleRes) }
     }
 
     private fun setupAutoSave() {

@@ -217,6 +217,7 @@
     <string name="status_item_max_line">Max line width</string>
     <string name="status_item_letters">Letters</string>
     <string name="status_item_invisible">Invisible chars</string>
+    <string name="status_draft_saved">Draft backed up</string>
 
     <!-- Special Chars -->
     <string name="insert_special_cd">Insert Special Char</string>
@@ -284,11 +285,26 @@
 
     <!-- Help -->
     <string name="menu_help">Help</string>
+    <string name="menu_typewriter">Typewriter sound</string>
+    <string name="menu_check_update">Check for updates</string>
+    <string name="menu_versions">Versions &amp; downloads</string>
+    <string name="menu_drafts">Draft box</string>
+    <string name="menu_auto_update">Auto-check updates</string>
+    <string name="typewriter_enabled">Typewriter sound on</string>
+    <string name="typewriter_disabled">Typewriter sound off</string>
+    <string name="auto_update_enabled">Will check for updates daily</string>
+    <string name="auto_update_disabled">Automatic update check off</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_new_title">New version available</string>
+    <string name="update_new_message">%1$s\n\nCurrent version: %2$s</string>
+    <string name="update_view">View</string>
+    <string name="update_latest">You are up to date</string>
+    <string name="update_failed">Update check failed</string>
     <string name="help_title">Help</string>
-    <string name="help_intro">PlainPad is a lightweight, pure, offline plain text editor. Below is the guide for all features. Tap the back arrow or press Back to exit.</string>
+    <string name="help_intro">PlainPad is a lightweight, pure plain text editor. Below is the guide for all features. Tap the back arrow or press Back to exit.</string>
 
     <string name="help_section_file">File Operations</string>
-    <string name="help_file_content">• New: Menu → New, or the + at the end of tab bar\n• Open: Menu → Open… via system file picker\n• Save: Top bar save icon → Save Current\n• Save All: Save all named and modified tabs\n• Save As: Choose encoding then save location\n• Close Tab: Tap × on the tab, or Menu → Close Tab\n• Recent Files: Menu → Recent Files (last 10)\n• Set Default: Menu → Set as Default Editor</string>
+    <string name="help_file_content">• New: Menu → New, or the + at the end of tab bar\n• Open: Menu → Open… via system file picker\n• Save: Top bar save icon → Save Current\n• Save All: Save all named and modified tabs\n• Save As: Choose encoding then save location\n• Close Tab: Tap × on the tab, or Menu → Close Tab\n• Recent Files: Menu → Recent Files (last 10)\n• Set Default: Menu → Set as Default Editor\n• Binary files: opened as read-only hex/decoded preview, never saved as text</string>
 
     <string name="help_section_edit">Editing</string>
     <string name="help_edit_content">• Undo / Redo: Top bar arrows, up to 100 steps\n• Find: Top bar magnifier, supports up/down\n• Replace: Menu → Replace, one or all\n• Go to Line: Menu → Go to Line\n• Insert Special Char: ⊕ in status bar\n• Show Special Chars: Enable in settings\n• Statistics: Tap the status text in bottom-left</string>
@@ -315,7 +331,7 @@
     <string name="help_eol_content">The current EOL format (CRLF or LF) is displayed in the bottom bar next to the encoding.\n• Windows uses CRLF (\\r\\n)\n• Unix / macOS uses LF (\\n)\n\nTap the CRLF or LF label in the bottom bar to convert between them to prevent formatting issues across different operating systems.</string>
 
     <string name="help_section_large_file">Large File Mode</string>
-    <string name="help_large_file_content">To ensure extreme smoothness on mobile devices, PlainPad has special handling for very large texts:\n• Read limit: Up to 20MB. Excess will be truncated with a prompt.\n• Performance protection: When a single file exceeds 3 million chars, or contains an extremely long line over 10,000 chars, it automatically enters "Large File Mode".\n• Restricted features: To prevent lag or OOM (Out of Memory), line numbers, undo/redo, pinch-to-zoom, special char rendering, and statistics are disabled in this mode.</string>
+    <string name="help_large_file_content">To keep scrolling smooth on mobile, PlainPad handles very large texts specially:\n• Read limit: up to 20MB; excess is truncated with a prompt.\n• Performance guard: only texts over 10 million characters, or with a single line over 50,000 characters, enter Large File Mode. Ordinary large files remain editable.\n• Restricted features: only on-demand ultra-large files disable line numbers, undo/redo, pinch zoom, special-char rendering and statistics. Reading, jumping, immersive mode and scroll-position restore still work.</string>
 
     <string name="help_section_immersive">Immersive Reading</string>
     <string name="help_immersive_content">Menu → Immersive Reading hides all bars and leaves only the text. Swipe left/right or tap the sides to turn pages, drag up/down to scroll, tap the center for controls, or use the volume keys. The thin line at the bottom shows your progress; press Back or the exit button to leave.</string>
@@ -326,7 +342,7 @@
     <string name="onboard_start">Get Started</string>
 
     <string name="onboard_welcome_title">Welcome to PlainPad</string>
-    <string name="onboard_welcome_desc">A lightweight, pure, offline plain text editor.\n\nNo ads, no account, no cloud sync. All data stays on your device.</string>
+    <string name="onboard_welcome_desc">A lightweight, pure plain text editor.\n\nNo ads, no account, no cloud sync. All data stays on your device.</string>
 
     <string name="onboard_tabs_title">Multi-Tab Editing</string>
     <string name="onboard_tabs_desc">Tap + at the end of tab bar to create a new tab.\n\nCursor and scroll position are saved when switching tabs.\n\nTap × to close.</string>
@@ -395,7 +411,11 @@
     <string name="settings_allow_zalgo_hint">When off, limit stacked combining marks to avoid layout and scrolling slowdowns; saved text is unchanged</string>
 
     <string name="help_section_about">About</string>
-    <string name="help_about_content">PlainPad aims to be lightweight, pure, offline, and ad-free. All data is kept locally.\n\nTo view version or set as default, go to Menu → About.</string>
+    <string name="help_section_new">Recent additions</string>
+    <string name="help_section_binary">Binary preview</string>
+    <string name="help_binary_content">PlainPad checks for binary content (NUL bytes or a high share of control characters) before opening a file. Binary files open in a read-only preview with two views: a hex dump and a decoded text preview using the detected encoding. Up to 128KB is read, and the hex view shows up to 64KB. Binary content is never saved as text. UTF-16 text with a BOM is not misdetected as binary.</string>
+    <string name="help_new_content">Version center: Settings → Versions &amp; downloads, or More → Versions &amp; downloads. It reads the official version API and shows GitHub, mirror and Lanzou channels.\n\nEncryption: More → Encrypt current file. AES-256-GCM; the key is never stored. The key cannot be recovered if forgotten.\n\nDraft box: More → Draft box. Drafts are backed up about 2 seconds after you stop typing; the status bar shows “Draft backed up”.\n\nStatus bar: Settings → Editing → Bottom status items. Choose any combination of counters.\n\nTypewriter sound: More → Typewriter sound. It is off by default.</string>
+    <string name="help_about_content">PlainPad aims to be lightweight, pure, and ad-free. All documents stay on your device. It contacts the version API when checking for updates, and the download channel you choose when downloading; it never uploads document content.\n\nTo view version or set as default, go to Menu → About.</string>
 
     <!-- Large file / read-only -->
     <string name="large_file_mode">Large File Mode</string>
@@ -525,6 +545,16 @@
 
     <!-- Developer Options Extension -->
     <string name="dev_section_app_info">App &amp; Device Info</string>
+    <string name="dev_section_update">Updates &amp; Downloads</string>
+    <string name="dev_section_binary">Binary preview</string>
+    <string name="dev_binary_test">Binary detection test</string>
+    <string name="dev_version_api">Version API diagnostics</string>
+    <string name="dev_check_update">Check for updates now</string>
+    <string name="dev_version_center">Open version center</string>
+    <string name="dev_clear_update">Reset update-check throttle</string>
+    <string name="dev_auto_update">Auto-check updates</string>
+    <string name="dev_typewriter">Typewriter sound</string>
+    <string name="dev_password_dialog">Password dialog test</string>
     <string name="dev_app_info">App info</string>
     <string name="dev_device_info">Device info</string>
 
@@ -597,11 +627,11 @@
     <string name="dev_disable_shortcut_done">Shortcut disabled. Tap the version 7 times to unlock again.</string>
 
     <string name="help_section_bookmarks">Bookmarks</string>
-    <string name="help_bookmarks_content">Tap the left margin of the editor to bookmark that line, tap again to remove it. Long-press the margin, or long-press the bookmark icon in the status bar, to open the bookmarks page, where you can jump to a line, delete entries or clear them all. Bookmarks follow your edits and survive tab switches and restarts.</string>
+    <string name="help_bookmarks_content">Tap the left margin of the editor to bookmark that line, tap again to remove it. Long-press the margin, or long-press the bookmark icon in the status bar, to open the bookmarks page, where you can jump to a line, delete entries or clear them all. Bookmarks are stored at logical line starts, so wrapped lines do not create duplicates; they follow edits and survive tab switches and restarts.</string>
     <string name="help_section_bom">Encoding &amp; BOM</string>
     <string name="help_bom_content">Files are opened as UTF-8, UTF-16 (with BOM) or GBK automatically. If the guess is wrong, use More - Reopen with Encoding. When saving UTF-8 you can enable Save with UTF-8 BOM; when off, no BOM is added but an existing one is kept. UTF-16 files always keep their BOM, otherwise they could not be recognised next time.</string>
     <string name="help_section_crash">Crash logs</string>
-    <string name="help_crash_content">If the app crashes, the stack trace is written to private storage and shown on the next launch, where you can copy or delete it. At most 20 logs are kept, and nothing is uploaded anywhere.</string>
+    <string name="help_crash_content">If the app crashes, the stack trace is written to private storage and shown on the next launch, where you can copy or delete it. The same log is only shown once; at most 20 logs are kept, and nothing is uploaded anywhere.</string>
     <string name="onboard_bookmark_title">Bookmarks</string>
     <string name="onboard_bookmark_desc">Tap the left margin to bookmark a line. Long-press it to see the whole list and jump back at any time.</string>
     <string name="dev_view_crash_logs">View crash logs</string>

@@ -217,6 +217,7 @@
     <string name="status_item_max_line">Largeur de ligne max.</string>
     <string name="status_item_letters">Lettres</string>
     <string name="status_item_invisible">Caractères invisibles</string>
+    <string name="status_draft_saved">Brouillon sauvegardé</string>
 
     <!-- Special Chars -->
     <string name="insert_special_cd">Insérer un caractère spécial</string>
@@ -284,8 +285,23 @@
 
     <!-- Help -->
     <string name="menu_help">Aide</string>
+    <string name="menu_typewriter">Son de machine à écrire</string>
+    <string name="menu_check_update">Rechercher des mises à jour</string>
+    <string name="menu_versions">Versions et téléchargements</string>
+    <string name="menu_drafts">Brouillons</string>
+    <string name="menu_auto_update">Recherche auto des mises à jour</string>
+    <string name="typewriter_enabled">Son de machine à écrire activé</string>
+    <string name="typewriter_disabled">Son de machine à écrire désactivé</string>
+    <string name="auto_update_enabled">Recherche quotidienne des mises à jour</string>
+    <string name="auto_update_disabled">Recherche auto désactivée</string>
+    <string name="update_checking">Recherche de mises à jour…</string>
+    <string name="update_new_title">Nouvelle version disponible</string>
+    <string name="update_new_message">%1$s\n\nVersion actuelle : %2$s</string>
+    <string name="update_view">Voir</string>
+    <string name="update_latest">Vous êtes à jour</string>
+    <string name="update_failed">Échec de la recherche</string>
     <string name="help_title">Aide</string>
-    <string name="help_intro">PlainPad est un éditeur de texte brut léger, pur et hors ligne. Voici le guide de toutes les fonctionnalités. Appuyez sur la flèche de retour ou sur Retour pour quitter.</string>
+    <string name="help_intro">PlainPad est un éditeur de texte brut léger et pur. Voici le guide de toutes les fonctionnalités. Appuyez sur la flèche de retour ou sur Retour pour quitter.</string>
 
     <string name="help_section_file">Opérations sur les fichiers</string>
     <string name="help_file_content">• Nouveau : Menu → Nouveau, ou le + à la fin de la barre d\'onglets\n• Ouvrir : Menu → Ouvrir… via le sélecteur de fichiers du système\n• Enregistrer : icône d\'enregistrement en haut de l\'écran → Enregistrer le fichier actuel\n• Tout enregistrer : enregistre tous les onglets nommés et modifiés\n• Enregistrer sous : choisissez l\'encodage puis l\'emplacement d\'enregistrement\n• Fermer l\'onglet : appuyez sur × dans l\'onglet, ou Menu → Fermer l\'onglet\n• Fichiers récents : Menu → Fichiers récents (10 derniers)\n• Définir par défaut : Menu → Définir comme éditeur par défaut</string>
@@ -315,7 +331,7 @@
     <string name="help_eol_content">Le format de fin de ligne actuel (CRLF ou LF) est affiché dans la barre inférieure, à côté de l\'encodage.\n• Windows utilise CRLF (\\r\\n)\n• Unix / macOS utilise LF (\\n)\n\nAppuyez sur l\'étiquette CRLF ou LF dans la barre inférieure pour convertir de l\'un à l\'autre, afin d\'éviter des problèmes de mise en forme entre systèmes d\'exploitation différents.</string>
 
     <string name="help_section_large_file">Mode fichier volumineux</string>
-    <string name="help_large_file_content">Afin de garantir une fluidité extrême sur les appareils mobiles, PlainPad applique un traitement spécial aux textes très volumineux :\n• Limite de lecture : jusqu\'à 20 Mo. Le surplus est tronqué avec un message.\n• Protection des performances : lorsqu\'un fichier dépasse 3 millions de caractères, ou contient une ligne extrêmement longue de plus de 10 000 caractères, il passe automatiquement en « Mode fichier volumineux ».\n• Fonctionnalités restreintes : pour éviter les ralentissements ou les OOM (Out of Memory), les numéros de ligne, l\'annulation/rétablissement, le zoom par pincement, le rendu des caractères spéciaux et les statistiques sont désactivés dans ce mode.</string>
+    <string name="help_large_file_content">Afin de garantir une fluidité extrême sur les appareils mobiles, PlainPad applique un traitement spécial aux textes très volumineux :\n• Limite de lecture : jusqu\'à 20 Mo. Le surplus est tronqué avec un message.\n• Protection des performances : lorsqu\'un fichier dépasse 10 millions de caractères, ou contient une ligne extrêmement longue de plus de 50 000 caractères, il passe automatiquement en « Mode fichier volumineux ».\n• Fonctionnalités restreintes : pour éviter les ralentissements ou les OOM (Out of Memory), les numéros de ligne, l\'annulation/rétablissement, le zoom par pincement, le rendu des caractères spéciaux et les statistiques sont désactivés dans ce mode.</string>
 
     <string name="help_section_immersive">Lecture immersive</string>
     <string name="help_immersive_content">Menu → Lecture immersive masque toutes les barres et ne laisse que le texte. Glissez à gauche/droite ou touchez les côtés pour tourner les pages, faites glisser vers le haut/bas pour défiler, touchez le centre pour les commandes ou utilisez les touches de volume. La ligne fine en bas indique la progression ; Retour ou le bouton quitte le mode.</string>
@@ -326,7 +342,7 @@
     <string name="onboard_start">Commencer</string>
 
     <string name="onboard_welcome_title">Bienvenue dans PlainPad</string>
-    <string name="onboard_welcome_desc">Un éditeur de texte brut léger, pur et hors ligne.\n\nSans publicité, sans compte, sans synchronisation cloud. Toutes les données restent sur votre appareil.</string>
+    <string name="onboard_welcome_desc">Un éditeur de texte brut léger et pur.\n\nSans publicité, sans compte, sans synchronisation cloud. Toutes les données restent sur votre appareil.</string>
 
     <string name="onboard_tabs_title">Édition multi-onglets</string>
     <string name="onboard_tabs_desc">Appuyez sur + à la fin de la barre d\'onglets pour créer un nouvel onglet.\n\nLa position du curseur et du défilement est conservée lors du changement d\'onglet.\n\nAppuyez sur × pour fermer.</string>
@@ -395,7 +411,11 @@
     <string name="settings_allow_zalgo_hint">Désactivé, limite les marques combinantes empilées pour éviter les ralentissements de mise en page et de défilement ; le texte enregistré reste inchangé</string>
 
     <string name="help_section_about">À propos</string>
-    <string name="help_about_content">PlainPad vise à être léger, pur, hors ligne et sans publicité. Toutes les données restent en local.\n\nPour consulter la version ou définir l\'application par défaut, allez dans Menu → À propos.</string>
+    <string name="help_section_new">Ajouts récents</string>
+    <string name="help_section_binary">Aperçu binaire</string>
+    <string name="help_binary_content">PlainPad vérifie le contenu binaire (octets NUL ou forte proportion de caractères de contrôle) avant d\'ouvrir un fichier. Les fichiers binaires s\'ouvrent en aperçu en lecture seule : vidage hexadécimal et aperçu texte décodé selon l\'encodage détecté. Jusqu\'à 128 Ko sont lus, l\'hexadécimal affiche jusqu\'à 64 Ko. Le contenu binaire n\'est jamais enregistré comme texte. L\'UTF-16 avec BOM n\'est pas confondu avec du binaire.</string>
+    <string name="help_new_content">Centre des versions : Paramètres → Versions et téléchargements, ou Plus → Versions et téléchargements. Lit l\'API officielle et propose GitHub, miroir et Lanzou.\n\nChiffrement : Plus → Chiffrer le fichier actuel. AES-256-GCM ; la clé n\'est jamais stockée et ne peut pas être récupérée.\n\nBrouillons : Plus → Brouillons. Sauvegarde environ 2 s après la fin de la saisie ; la barre d\'état affiche « Brouillon sauvegardé ».\n\nBarre d\'état : Paramètres → Édition → Éléments de la barre inférieure. Sélection multiple libre.\n\nSon de machine à écrire : Plus → Son de machine à écrire, désactivé par défaut.</string>
+    <string name="help_about_content">PlainPad vise à être léger, pur et sans publicité. Tous les documents restent sur votre appareil. L\'API de versions est contactée lors de la recherche de mises à jour, et le canal choisi lors du téléchargement ; aucun contenu n\'est envoyé.\n\nPour consulter la version ou définir l\'application par défaut, allez dans Menu → À propos.</string>
 
     <!-- Large file / read-only -->
     <string name="large_file_mode">Mode fichier volumineux</string>
@@ -525,6 +545,16 @@
 
     <!-- Developer Options Extension -->
     <string name="dev_section_app_info">Infos sur l\'application &amp; l\'appareil</string>
+    <string name="dev_section_update">Mises à jour et téléchargements</string>
+    <string name="dev_section_binary">Aperçu binaire</string>
+    <string name="dev_binary_test">Test de détection binaire</string>
+    <string name="dev_version_api">Diagnostic de l\'API versions</string>
+    <string name="dev_check_update">Vérifier les mises à jour</string>
+    <string name="dev_version_center">Ouvrir le centre des versions</string>
+    <string name="dev_clear_update">Réinitialiser le délai de vérification</string>
+    <string name="dev_auto_update">Vérification auto des mises à jour</string>
+    <string name="dev_typewriter">Son de machine à écrire</string>
+    <string name="dev_password_dialog">Tester la boîte de mot de passe</string>
     <string name="dev_app_info">Infos de l\'application</string>
     <string name="dev_device_info">Infos de l\'appareil</string>
 

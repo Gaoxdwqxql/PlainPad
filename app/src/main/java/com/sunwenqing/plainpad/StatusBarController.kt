@@ -56,7 +56,7 @@ class StatusBarController(
         }
         val text = getEditor().text ?: return
         val stats = EditorCommands.computeStats(text)
-        val items = prefs.statusBarItems.split(",").map { it.trim() }.filter { it.isNotEmpty() }.take(2)
+        val items = prefs.statusBarItems.split(",").map { it.trim() }.filter { it.isNotEmpty() }
         val parts = ArrayList<String>(items.size)
         for (id in items) {
             val str = when (id) {
@@ -72,7 +72,14 @@ class StatusBarController(
             } ?: continue
             parts.add(str)
         }
-        binding.tvStatus.text = parts.joinToString(" · ")
+        binding.tvStatus.text = buildString {
+            append(parts.joinToString(" · "))
+            val doc = getCurrentDoc()
+            if (doc != null && !doc.encrypted && DraftManager.exists(activity, doc.draftId)) {
+                if (parts.isNotEmpty()) append(" · ")
+                append(activity.getString(R.string.status_draft_saved))
+            }
+        }
     }
 
     fun updateEncodingLabel() {
