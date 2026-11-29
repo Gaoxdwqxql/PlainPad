@@ -99,9 +99,9 @@ PlainPad 只声明一个普通权限：
 
 - [GitHub Releases](https://github.com/Gaoxdwqxql/PlainPad/releases)
 - 官网：[https://sunwe.dpdns.org/app/PlainPad/](https://sunwe.dpdns.org/app/PlainPad/)
-- 官网镜像：[PlainPad-v1.2.1.apk](https://sunwe.dpdns.org/download/file/PlainPad-v1.2.1.apk)
-- Pages 镜像：[PlainPad-v1.2.1.apk](https://plainpad-files.pages.dev/PlainPad-v1.2.1.apk)
-- 蓝奏云：[PlainPad-v1.2.1.apk](https://plainpad.lanzoue.com/iJhAK4hnhmkj)，密码 `ppad`
+- 官网镜像：稍后补充
+- Pages 镜像：[PlainPad-v1.2.1.1.apk](https://plainpad-files.pages.dev/PlainPad-v1.2.1.1.apk)
+- 蓝奏云：稍后补充（密码 `ppad`）
 
 当前正式版：`v1.2.1.1`
 
