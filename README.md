@@ -5,7 +5,7 @@
 - **包名**：`com.sunwenqing.plainpad`
 - **技术栈**：Kotlin、AndroidX、ViewBinding、Material 3（XML 布局，无 Compose）
 - **最低支持**：Android 7.0（API 24）
-- **当前版本**：`1.2.1`（versionCode 8）
+- **当前版本**：`1.2.1.1`（versionCode 9）
 
 ### 官网：[https://sunwe.dpdns.org/app/PlainPad/](https://sunwe.dpdns.org/app/PlainPad/)
 
@@ -103,7 +103,7 @@ PlainPad 只声明一个普通权限：
 - Pages 镜像：[PlainPad-v1.2.1.apk](https://plainpad-files.pages.dev/PlainPad-v1.2.1.apk)
 - 蓝奏云：[PlainPad-v1.2.1.apk](https://plainpad.lanzoue.com/iJhAK4hnhmkj)，密码 `ppad`
 
-当前正式版：`v1.2.1`
+当前正式版：`v1.2.1.1`
 
 安装说明：
 

@@ -19,8 +19,8 @@ android {
         applicationId = "com.sunwenqing.plainpad"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.2.1"
+        versionCode = 9
+        versionName = "1.2.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
