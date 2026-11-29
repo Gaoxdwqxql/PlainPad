@@ -62,8 +62,8 @@
 - 下载渠道：
   - GitHub Releases 官方
   - 官网镜像
-  - Pages 文件镜像（`https://plainpad-files.pages.dev`）
-  - 蓝奏云（[下载页](https://plainpad.lanzoue.com/iJhAK4hnhmkj)，密码 `ppad`）
+  - Pages 文件镜像
+  - 蓝奏云（密码 `ppad`）
 - 应用内下载并校验 SHA-256；只保存文件，不自动安装
 - 镜像不可用时提示改用 GitHub
 
@@ -97,11 +97,7 @@ PlainPad 只声明一个普通权限：
 
 ## 📥 下载
 
-- [GitHub Releases](https://github.com/Gaoxdwqxql/PlainPad/releases)
-- 官网：[https://sunwe.dpdns.org/app/PlainPad/](https://sunwe.dpdns.org/app/PlainPad/)
-- 官网镜像：稍后补充
-- Pages 镜像：[PlainPad-v1.2.1.1.apk](https://plainpad-files.pages.dev/PlainPad-v1.2.1.1.apk)
-- 蓝奏云：稍后补充（密码 `ppad`）
+请前往 GitHub Releases 或官网获取最新版本；具体下载地址和渠道以发布页为准。
 
 当前正式版：`v1.2.1.1`
 
