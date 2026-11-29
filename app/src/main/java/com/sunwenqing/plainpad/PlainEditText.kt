@@ -387,16 +387,14 @@ class PlainEditText @JvmOverloads constructor(
 
     // ---------------- 光标可见性 ----------------
 
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw, oldh)
-        // 软键盘弹起时 adjustResize 会压缩编辑区高度，但不会触发 onSelectionChanged；
-        // 这里补一次，避免光标停在键盘后面。
-        if (h < oldh) post { ensureCursorVisible() }
-    }
-
     override fun onFocusChanged(focused: Boolean, direction: Int, previouslyFocusedRect: android.graphics.Rect?) {
         super.onFocusChanged(focused, direction, previouslyFocusedRect)
         if (focused) post { ensureCursorVisible() }
+    }
+
+    /** 键盘 inset 变化后由 Activity 调用 */
+    fun ensureCursorVisibleNow() {
+        ensureCursorVisible()
     }
 
     override fun bringPointIntoView(offset: Int): Boolean =

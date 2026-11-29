@@ -26,7 +26,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.ListPopupWindow
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -176,6 +178,27 @@ class MainActivity : EinkActivity() {
 
         binding.statusBarFill.setStatusBarHeight()
         binding.navigationBarFill.setNavigationBarHeight()
+
+        // edge-to-edge 下 adjustResize 不一定生效，显式处理 IME inset。
+        // 键盘打开时把内容整体抬到键盘上方，并隐藏底部导航栏占位，避免双重留白。
+        var lastImeBottom = -1
+        ViewCompat.setOnApplyWindowInsetsListener(binding.mainContent) { view, insets ->
+            val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            if (imeBottom != lastImeBottom) {
+                lastImeBottom = imeBottom
+                if (imeBottom > 0) {
+                    binding.navigationBarFill.visibility = View.GONE
+                    view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, imeBottom)
+                    ensureCursorAfterIme()
+                } else {
+                    binding.navigationBarFill.visibility = View.VISIBLE
+                    view.setPadding(view.paddingLeft, view.paddingTop, view.paddingRight, 0)
+                    ensureCursorAfterIme()
+                }
+            }
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.mainContent)
 
         ThemeColorHelper.applySystemBars(this)
 
@@ -375,6 +398,8 @@ class MainActivity : EinkActivity() {
             immersiveController.release()
         }
         cancelDraftSave()
+        cursorEnsureRunnable?.let { binding.editor.removeCallbacks(it) }
+        cursorEnsureRunnable = null
         TypewriterSound.release()
         if (uiReady && ::undoManager.isInitialized) {
             undoManager.release()
@@ -410,6 +435,19 @@ class MainActivity : EinkActivity() {
     }
 
     // ---------------- 编辑器与 UI 设置 ----------------
+
+    private var cursorEnsureRunnable: Runnable? = null
+
+    private fun ensureCursorAfterIme() {
+        cursorEnsureRunnable?.let { binding.editor.removeCallbacks(it) }
+        val r = Runnable {
+            cursorEnsureRunnable = null
+            if (!isFinishing && !isDestroyed) binding.editor.ensureCursorVisibleNow()
+        }
+        cursorEnsureRunnable = r
+        // 等 IME 动画结束再滚动一次，避免每帧都触发重绘/滚动。
+        binding.editor.postDelayed(r, 120)
+    }
 
     private fun setupEditor() {
         EditorStyler.applyFontSize(binding, prefs.fontSize.toFloat())
