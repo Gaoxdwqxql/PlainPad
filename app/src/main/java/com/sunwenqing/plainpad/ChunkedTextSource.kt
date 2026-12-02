@@ -1,7 +1,9 @@
 package com.sunwenqing.plainpad
 
 import java.io.File
+import java.io.InputStreamReader
 import java.nio.ByteBuffer
+import java.nio.channels.Channels
 import java.nio.channels.FileChannel
 import java.nio.charset.Charset
 
@@ -32,6 +34,10 @@ class ChunkedTextSource private constructor(
 
     /** 行数（以 \n 计） */
     val lineCount: Int get() = indexing.count
+
+    /** 全文可见字符数（不含 \n / \r），索引构建时一并统计 */
+    var charCount: Int = 0
+        private set
 
     /** 稀疏索引实际占用的条目数（诊断用） */
     var indexEntryCount: Int = 0
@@ -187,6 +193,25 @@ class ChunkedTextSource private constructor(
         runCatching { onClose?.invoke() }
     }
 
+    /** 非 UTF-8 编码的字符数：流式解码，跳过 \n / \r */
+    private fun countCharsFromChannel(): Int {
+        return runCatching {
+            channel.position(if (utf8Bom) 3L else 0L)
+            val reader = InputStreamReader(Channels.newInputStream(channel), charset)
+            val buffer = CharArray(64 * 1024)
+            var count = 0
+            while (true) {
+                val n = reader.read(buffer)
+                if (n < 0) break
+                for (i in 0 until n) {
+                    val c = buffer[i]
+                    if (c != '\n' && c != '\r') count++
+                }
+            }
+            count
+        }.getOrDefault(0)
+    }
+
     /** 复用缓冲区，避免每帧几十次分配触发 GC */
     private var windowBuffer = ByteBuffer.allocate(64 * 1024)
 
@@ -308,6 +333,18 @@ class ChunkedTextSource private constructor(
         /** 每 512 行记录一个索引点 */
         private const val STRIDE = 512
 
+        /** UTF-8 起始字节对应的 UTF-16 字符数（BMP=1，四字节=2） */
+        private fun utf8CharUnits(b: Byte): Int {
+            val v = b.toInt() and 0xFF
+            return when {
+                v < 0x80 -> 1
+                v in 0xC2..0xDF -> 1
+                v in 0xE0..0xEF -> 1
+                v in 0xF0..0xF4 -> 2
+                else -> 0 // 续字节或非法字节
+            }
+        }
+
         /** 单行最大读取字节数，超出截断 */
         private const val MAX_LINE_BYTES = 256 * 1024
 
@@ -377,6 +414,7 @@ class ChunkedTextSource private constructor(
 
             val index = LineIndex()
             index.bind(channel, encoding.equals("UTF-8", ignoreCase = true))
+            var chars = 0
             runCatching {
                 val startByte = if (utf8Bom) 3L else 0L
                 channel.position(startByte)
@@ -401,6 +439,8 @@ class ChunkedTextSource private constructor(
                             sinceVisual = 0
                             lastSpaceEnd = -1L
                         } else {
+                            // 与 EditorCommands.computeStats 保持一致：换行符不计入字符数
+                            if (utf8 && b != '\r'.code.toByte()) chars += utf8CharUnits(b)
                             // 超长行按显示宽度切开，避免一帧绘制几百 KB 的字符。
                             // UTF-8 在字符起始字节处切；其他 ASCII 兼容编码在最近的空格后切。
                             if (sinceVisual >= MAX_VISUAL_BYTES) {
@@ -432,6 +472,11 @@ class ChunkedTextSource private constructor(
                 encoding = encoding,
                 onClose = onClose
             )
+            source.charCount = if (encoding.equals("UTF-8", ignoreCase = true)) {
+                chars
+            } else {
+                source.countCharsFromChannel()
+            }
             source.indexEntryCount = index.entryCount
             source.indexBuildMs = (System.nanoTime() - startedNs) / 1_000_000
             DevDiag.event(

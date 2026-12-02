@@ -15,6 +15,7 @@ class ChunkedTextSourceTest {
             val source = ChunkedTextSource.open(file, "UTF-8")!!
             try {
                 assertEquals(5, source.lineCount)
+                assertEquals(5000, source.charCount)
 
                 val lines = source.readLines(0, 4)
                 assertEquals(5, lines.size)
@@ -41,6 +42,7 @@ class ChunkedTextSourceTest {
             file.writeBytes(text.toByteArray(Charsets.UTF_8))
             val source = ChunkedTextSource.open(file, "UTF-8")!!
             try {
+                assertEquals(1000, source.charCount)
                 val lines = source.readLines(0, source.lineCount - 1)
                 assertEquals(text, lines.joinToString(""))
                 assertTrue(lines.none { it.contains('\uFFFD') })
@@ -62,6 +64,7 @@ class ChunkedTextSourceTest {
                 val lines = source.readLines(0, 1)
                 assertEquals(listOf("hello", "world"), lines)
                 assertEquals("world", source.readLine(1))
+                assertEquals(10, source.charCount)
             } finally {
                 source.close()
             }

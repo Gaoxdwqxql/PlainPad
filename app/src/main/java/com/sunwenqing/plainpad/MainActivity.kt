@@ -584,7 +584,7 @@ class MainActivity : EinkActivity() {
         }
         binding.btnMore.setOnClickListener { showMoreMenu() }
         binding.tvStatus.setOnClickListener {
-            if (isLargeFileMode) showTip(getString(R.string.large_file_stats_disabled)) else showStats()
+            showStats()
         }
         binding.btnInsertSpecial.setOnClickListener {
             if (isLargeFileMode || currentDoc()?.isReadOnly == true) {
@@ -1058,7 +1058,7 @@ class MainActivity : EinkActivity() {
         DevDiag.resetDocument(
             name = doc.displayName.ifEmpty { getString(R.string.untitled) },
             bytes = chunkedForDiag?.byteLength ?: 0L,
-            chars = doc.text.length,
+            chars = chunkedForDiag?.charCount ?: doc.text.length,
             lines = chunkedForDiag?.lineCount
                 ?: if (doc.text.isEmpty()) 0 else doc.text.count { it == '\n' } + 1,
             chunked = chunkedForDiag != null,
@@ -1115,6 +1115,8 @@ class MainActivity : EinkActivity() {
 
             binding.tvLineNumbers.visibility = View.GONE
             binding.editor.setBookmarkedLines(emptySet())
+            statusBarController.updateStatus()
+            statusBarController.updateEncodingLabel()
             showTip(getString(R.string.large_file_long_line_read_only))
         } else {
             binding.largeTextView.visibility = View.GONE
@@ -2237,11 +2239,30 @@ class MainActivity : EinkActivity() {
     }
 
     private fun showStats() {
+        val doc = currentDoc() ?: return
         if (isLargeFileMode) {
-            showTip(getString(R.string.large_file_stats_disabled))
+            val source = doc.chunkedSource
+            val chars = source?.charCount ?: doc.text.length
+            val lines = source?.lineCount ?: run {
+                if (doc.text.isEmpty()) 0 else doc.text.count { it == '\n' } + 1
+            }
+            val dialog = MaterialAlertDialogBuilder(this)
+                .setTitle(doc.displayName.ifEmpty { getString(R.string.untitled) })
+                .setMessage(
+                    buildString {
+                        append(getString(R.string.large_file_mode))
+                        append("\n")
+                        append(getString(R.string.chars_suffix, chars))
+                        append("\n")
+                        append(getString(R.string.status_lines, lines))
+                    }
+                )
+                .setPositiveButton(R.string.ok, null)
+                .create()
+            dialog.setOnShowListener { EinkStyler.applyDialog(dialog) }
+            dialog.show()
             return
         }
-        val doc = currentDoc() ?: return
         val text = binding.editor.text ?: return
         val stats = EditorCommands.computeStats(text)
         val snapshot = text.toString()

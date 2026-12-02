@@ -32,9 +32,8 @@ class StatusBarController(
         cancelStatusUpdate()
         val r = Runnable {
             updateEolLabel()
-            if (isLargeFileMode()) return@Runnable
             updateStatus()
-            updateLineNumbers()
+            if (!isLargeFileMode()) updateLineNumbers()
         }
         statusRunnable = r
         statusHandler.postDelayed(r, STATUS_UPDATE_DELAY_MS)
@@ -47,11 +46,23 @@ class StatusBarController(
 
     fun updateStatus() {
         if (isLargeFileMode()) {
+            val doc = getCurrentDoc()
             val readOnlyText =
-                if (getCurrentDoc()?.isReadOnly == true) "(${activity.getString(R.string.read_only)})" else ""
-            val length = getCurrentDoc()?.text?.length ?: 0
-            binding.tvStatus.text =
-                "${activity.getString(R.string.large_file_mode)}$readOnlyText · ${activity.getString(R.string.chars_suffix, length)}"
+                if (doc?.isReadOnly == true) "(${activity.getString(R.string.read_only)})" else ""
+            val source = doc?.chunkedSource
+            val chars = source?.charCount ?: doc?.text?.length ?: 0
+            val lines = source?.lineCount ?: run {
+                val text = doc?.text.orEmpty()
+                if (text.isEmpty()) 0 else text.count { it == '\n' } + 1
+            }
+            binding.tvStatus.text = buildString {
+                append(activity.getString(R.string.large_file_mode))
+                append(readOnlyText)
+                append(" · ")
+                append(activity.getString(R.string.chars_suffix, chars))
+                append(" · ")
+                append(activity.getString(R.string.status_lines, lines))
+            }
             return
         }
         val text = getEditor().text ?: return
