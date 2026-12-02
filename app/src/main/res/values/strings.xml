@@ -420,6 +420,9 @@
     <!-- Large file / read-only -->
     <string name="large_file_mode">Large File Mode</string>
     <string name="read_only">Read-only</string>
+    <string name="loading_file">Loading…</string>
+    <string name="loading_decrypt">Decrypting…</string>
+    <string name="loading_saving">Saving…</string>
     <string name="loading_large_file">Loading large file…</string>
     <string name="large_file_stats_disabled">Statistics disabled in large file mode</string>
     <string name="large_file_read_only_mode">File is too large, entered high-performance read-only mode</string>

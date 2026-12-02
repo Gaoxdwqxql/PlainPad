@@ -420,6 +420,9 @@
     <!-- Large file / read-only -->
     <string name="large_file_mode">大容量ファイルモード</string>
     <string name="read_only">読み取り専用</string>
+    <string name="loading_file">読み込み中…</string>
+    <string name="loading_decrypt">復号中…</string>
+    <string name="loading_saving">保存中…</string>
     <string name="loading_large_file">大容量ファイルを読み込み中…</string>
     <string name="large_file_stats_disabled">大容量ファイルモードでは統計情報を利用できません</string>
     <string name="large_file_read_only_mode">ファイルが大きすぎるため、高性能な読み取り専用モードに移行しました</string>

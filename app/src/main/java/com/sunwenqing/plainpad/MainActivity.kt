@@ -1287,7 +1287,7 @@ class MainActivity : EinkActivity() {
     private fun openEncryptedWithPassword(uri: Uri, name: String, password: CharArray) {
         lifecycleScope.launch {
             try {
-                showLoading()
+                showLoading(R.string.loading_decrypt)
                 val result = withContext(Dispatchers.IO) {
                     EditorFileIO.loadEncrypted(contentResolver, uri, password)
                 }
@@ -1364,6 +1364,7 @@ class MainActivity : EinkActivity() {
                             "forced=${DevDiag.forceChunkedThreshold}"
                 )
                 if (size > threshold) {
+                    showLoading(R.string.loading_large_file)
                     // 大文件先探测编码，再决定按哪种 Charset 建行索引
                     val detected = withContext(Dispatchers.IO) {
                         EditorFileIO.detectEncoding(contentResolver, uri)
@@ -1568,7 +1569,7 @@ class MainActivity : EinkActivity() {
         ) { password ->
             lifecycleScope.launch {
                 try {
-                    showLoading()
+                    showLoading(R.string.loading_saving)
                     withContext(Dispatchers.IO) {
                         EditorFileIO.saveEncrypted(
                             contentResolver, uri, content, encoding, withBom, password
@@ -1601,7 +1602,7 @@ class MainActivity : EinkActivity() {
             val withBom = prefs.utf8Bom || doc.hasBom
             lifecycleScope.launch {
                 try {
-                    showLoading()
+                    showLoading(R.string.loading_saving)
                     withContext(Dispatchers.IO) {
                         EditorFileIO.save(contentResolver, uri, content, encoding, withBom)
                     }
@@ -1635,7 +1636,7 @@ class MainActivity : EinkActivity() {
             ) { pwd ->
                 lifecycleScope.launch {
                     try {
-                        showLoading()
+                        showLoading(R.string.loading_decrypt)
                         withContext(Dispatchers.IO) {
                             EditorFileIO.loadEncrypted(contentResolver, uri, pwd)
                         }
@@ -1712,7 +1713,7 @@ class MainActivity : EinkActivity() {
     private fun reopenWithEncoding(doc: OpenDocument, uri: Uri, encoding: String) {
         lifecycleScope.launch {
             try {
-                showLoading()
+                showLoading(R.string.loading_file)
                 val size = withContext(Dispatchers.IO) {
                     EditorFileIO.querySize(contentResolver, uri)
                 }
@@ -2651,7 +2652,7 @@ class MainActivity : EinkActivity() {
         }
 
         lifecycleScope.launch {
-            showLoading()
+            showLoading(R.string.loading_large_file)
             try {
                 val file = withContext(Dispatchers.IO) { writeLargeTestFile(size) }
                 val source = withContext(Dispatchers.IO) { ChunkedTextSource.open(file) }
@@ -2767,8 +2768,8 @@ class MainActivity : EinkActivity() {
 
     // ---------------- 通用辅助 ----------------
 
-    private fun showLoading() {
-        binding.tvLoadingText.text = getString(R.string.loading_large_file)
+    private fun showLoading(messageRes: Int = R.string.loading_file) {
+        binding.tvLoadingText.text = getString(messageRes)
         // 上一次隐藏动画可能还没结束，先取消，避免它的 end action 把新加载层又藏起来
         binding.loadingOverlay.animate().cancel()
         if (binding.loadingOverlay.visibility != View.VISIBLE) {

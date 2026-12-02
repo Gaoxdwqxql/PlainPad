@@ -420,6 +420,9 @@
     <!-- Large file / read-only -->
     <string name="large_file_mode">Режим больших файлов</string>
     <string name="read_only">Только для чтения</string>
+    <string name="loading_file">Загрузка…</string>
+    <string name="loading_decrypt">Расшифровка…</string>
+    <string name="loading_saving">Сохранение…</string>
     <string name="loading_large_file">Загрузка большого файла…</string>
     <string name="large_file_stats_disabled">Статистика отключена в режиме больших файлов</string>
     <string name="large_file_read_only_mode">Файл слишком большой, включён высокопроизводительный режим только для чтения</string>

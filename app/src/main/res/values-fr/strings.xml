@@ -420,6 +420,9 @@
     <!-- Large file / read-only -->
     <string name="large_file_mode">Mode fichier volumineux</string>
     <string name="read_only">Lecture seule</string>
+    <string name="loading_file">Chargement…</string>
+    <string name="loading_decrypt">Déchiffrement…</string>
+    <string name="loading_saving">Enregistrement…</string>
     <string name="loading_large_file">Chargement du fichier volumineux…</string>
     <string name="large_file_stats_disabled">Statistiques désactivées en mode fichier volumineux</string>
     <string name="large_file_read_only_mode">Fichier trop volumineux, passage en mode lecture seule hautes performances</string>
