@@ -47,6 +47,7 @@ object PasswordDialog {
         dialog.setOnShowListener {
             b.etPassword.requestFocus()
             dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+            EinkStyler.applyDialog(dialog)
         }
         dialog.show()
     }

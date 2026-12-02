@@ -1,5 +1,6 @@
 package com.sunwenqing.plainpad
 
+import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.view.View
@@ -8,6 +9,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import com.google.android.material.textfield.TextInputLayout
 
 /**
  * 墨水屏模式下的视图树整理：
@@ -36,6 +38,11 @@ object EinkStyler {
         if (root == null) return
         if (!isEnabled(root.context)) return
         walk(root)
+    }
+
+    /** 弹窗/底部面板不在 Activity 的 content 树里，需要单独整理。 */
+    fun applyDialog(dialog: Dialog?) {
+        apply(dialog?.window?.decorView)
     }
 
     private fun walk(view: View) {
@@ -70,6 +77,10 @@ object EinkStyler {
 
             is MaterialButton -> {
                 view.cornerRadius = 0
+            }
+
+            is TextInputLayout -> {
+                view.setBoxCornerRadii(0f, 0f, 0f, 0f)
             }
         }
 

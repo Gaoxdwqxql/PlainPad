@@ -99,6 +99,7 @@ class MainActivity : EinkActivity() {
     private var lastAppliedEditorTheme = ""
     private var lastAppliedWrap: Boolean? = null
     private var lastBookmarkIconState: Boolean? = null
+    private var bookmarkRefreshRunnable: Runnable? = null
     /** 大文件模式当前的字号（sp，浮点，便于缩放时平滑变化） */
     private var largeFontSp = 0f
 
@@ -400,6 +401,8 @@ class MainActivity : EinkActivity() {
         cancelDraftSave()
         cursorEnsureRunnable?.let { binding.editor.removeCallbacks(it) }
         cursorEnsureRunnable = null
+        bookmarkRefreshRunnable?.let { binding.editor.removeCallbacks(it) }
+        bookmarkRefreshRunnable = null
         TypewriterSound.release()
         if (uiReady && ::undoManager.isInitialized) {
             undoManager.release()
@@ -449,9 +452,26 @@ class MainActivity : EinkActivity() {
         binding.editor.postDelayed(r, 120)
     }
 
+    private fun scheduleBookmarkMarkerRefresh() {
+        if (!::binding.isInitialized) return
+        bookmarkRefreshRunnable?.let { binding.editor.removeCallbacks(it) }
+        val r = Runnable {
+            bookmarkRefreshRunnable = null
+            if (!isFinishing && !isDestroyed && !isLargeFileMode) refreshBookmarkMarkers()
+        }
+        bookmarkRefreshRunnable = r
+        binding.editor.postDelayed(r, 80)
+    }
+
     private fun setupEditor() {
         EditorStyler.applyFontSize(binding, prefs.fontSize.toFloat())
         binding.editor.currentLineHighlightEnabled = prefs.currentLineHighlight
+        // 换行、字体、字号、旋转和键盘都会改变 Layout；布局变化后重算书签圆点行号。
+        binding.editor.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                scheduleBookmarkMarkerRefresh()
+            }
+        }
         binding.editor.allowZalgo = prefs.allowZalgo
         binding.largeTextView.allowZalgo = prefs.allowZalgo
         binding.editor.selectionChangedListener = {
@@ -1049,18 +1069,17 @@ class MainActivity : EinkActivity() {
         val isLargeLen = doc.text.length > LARGE_FILE_THRESHOLD
 
         var maxLineLength = 0
-        var currentLineLength = 0
-        val checkLen = minOf(doc.text.length, 100_000)
-        for (i in 0 until checkLen) {
-            if (doc.text[i] == '\n') {
-                maxLineLength = maxOf(maxLineLength, currentLineLength)
-                currentLineLength = 0
-                if (maxLineLength > 50_000) break
-            } else {
-                currentLineLength++
-            }
+        // 扫描全文，不能只看前 100KB；否则后面才出现的长行会绕过保护。
+        var lineStart = 0
+        while (lineStart < doc.text.length) {
+            val newline = doc.text.indexOf('\n', lineStart)
+            val lineEnd = if (newline < 0) doc.text.length else newline
+            val length = lineEnd - lineStart
+            if (length > maxLineLength) maxLineLength = length
+            if (maxLineLength > 50_000) break
+            if (newline < 0) break
+            lineStart = newline + 1
         }
-        maxLineLength = maxOf(maxLineLength, currentLineLength)
 
         val isLarge = doc.chunkedSource != null || isLargeLen || maxLineLength > 50_000
         isLargeFileMode = isLarge

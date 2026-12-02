@@ -24,11 +24,9 @@ object UpdateChecker {
             if (!prefs.autoCheckUpdates) return
             val now = System.currentTimeMillis()
             if (now - prefs.lastUpdateCheckAt < DAY_MS) return
-            prefs.lastUpdateCheckAt = now
         }
 
         if (manual) {
-            prefs.lastUpdateCheckAt = System.currentTimeMillis()
             Toast.makeText(activity, R.string.update_checking, Toast.LENGTH_SHORT).show()
         }
 
@@ -44,6 +42,8 @@ object UpdateChecker {
                     return@launch
                 }
 
+                // 只有成功拿到版本列表才写入节流时间；失败后下次启动可以重试。
+                prefs.lastUpdateCheckAt = System.currentTimeMillis()
                 val latest = VersionCatalog.latestOfficial(releases)
                 if (latest == null) {
                     if (manual) {

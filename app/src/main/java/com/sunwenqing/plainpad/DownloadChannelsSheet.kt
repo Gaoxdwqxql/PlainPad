@@ -31,8 +31,14 @@ object DownloadChannelsSheet {
         val dialog = BottomSheetDialog(activity)
         dialog.setContentView(b.root)
         dialog.setOnShowListener {
-            dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-                ?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            val sheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            sheet?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            sheet?.layoutParams?.let {
+                it.width = WideScreen.sheetWidth(activity)
+                sheet.layoutParams = it
+                sheet.requestLayout()
+            }
+            EinkStyler.applyDialog(dialog)
         }
 
         b.btnGithub.setOnClickListener {

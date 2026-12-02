@@ -387,9 +387,33 @@ class PlainEditText @JvmOverloads constructor(
 
     // ---------------- 光标可见性 ----------------
 
+    private var cursorEnsureRunnable: Runnable? = null
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        // 某些 OEM/adjustResize 只缩窗口、不派发 IME inset；这里做兜底。
+        if (h < oldh) scheduleCursorEnsure(120)
+    }
+
     override fun onFocusChanged(focused: Boolean, direction: Int, previouslyFocusedRect: android.graphics.Rect?) {
         super.onFocusChanged(focused, direction, previouslyFocusedRect)
-        if (focused) post { ensureCursorVisible() }
+        if (focused) scheduleCursorEnsure(0)
+    }
+
+    private fun scheduleCursorEnsure(delayMs: Long) {
+        cursorEnsureRunnable?.let { removeCallbacks(it) }
+        val r = Runnable {
+            cursorEnsureRunnable = null
+            ensureCursorVisible()
+        }
+        cursorEnsureRunnable = r
+        postDelayed(r, delayMs)
+    }
+
+    override fun onDetachedFromWindow() {
+        cursorEnsureRunnable?.let { removeCallbacks(it) }
+        cursorEnsureRunnable = null
+        super.onDetachedFromWindow()
     }
 
     /** 键盘 inset 变化后由 Activity 调用 */

@@ -28,7 +28,7 @@ object VersionDownloadDialog {
         latest: AppVersion,
         all: List<AppVersion>
     ) {
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle("发现新版本 v${latest.version}")
             .setMessage(
                 buildString {
@@ -40,7 +40,9 @@ object VersionDownloadDialog {
             )
             .setPositiveButton("查看版本中心") { _, _ -> open(activity) }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create()
+        dialog.setOnShowListener { EinkStyler.applyDialog(dialog) }
+        dialog.show()
     }
 
     fun showVersions(

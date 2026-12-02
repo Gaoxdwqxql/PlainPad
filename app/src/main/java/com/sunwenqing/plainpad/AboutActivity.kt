@@ -29,6 +29,7 @@ class AboutActivity : EinkActivity() {
 
         binding = ActivityAboutBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        WideScreen.applyContentWidth(binding.aboutContent)
 
         binding.statusBarFill.setStatusBarHeight()
 

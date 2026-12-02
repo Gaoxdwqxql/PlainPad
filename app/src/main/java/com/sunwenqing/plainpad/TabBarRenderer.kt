@@ -108,6 +108,7 @@ object TabBarRenderer {
             setOnClickListener { onAddClick() }
         }
         container.addView(addBtn)
+        EinkStyler.apply(container)
 
         binding.tabScroll.post {
             val chip = container.getChildAt(currentIndex) ?: return@post

@@ -140,9 +140,9 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnHeroDownload"
                         style="@style/Widget.Material3.Button"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
+                        android:minWidth="180dp"
                         android:text="选择下载渠道" />
 
                     <com.google.android.material.button.MaterialButton

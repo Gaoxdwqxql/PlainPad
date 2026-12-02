@@ -38,6 +38,7 @@ class VersionCenterActivity : EinkActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityVersionCenterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        WideScreen.applyContentWidth(binding.content)
         binding.statusBarFill.setStatusBarHeight()
         ThemeColorHelper.applySystemBars(this)
 
@@ -232,6 +233,7 @@ class VersionCenterActivity : EinkActivity() {
             b.root.setOnClickListener { onDownload(info) }
             b.btnDownload.setOnClickListener { onDownload(info) }
             b.btnSha.setOnClickListener { onCopySha(info) }
+            EinkStyler.apply(b.root)
         }
 
         override fun getItemCount(): Int = items.size

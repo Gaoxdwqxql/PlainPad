@@ -52,6 +52,7 @@ class BinaryViewerActivity : EinkActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityBinaryViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        WideScreen.applyContentWidth(binding.root)
         binding.statusBarFill.setStatusBarHeight()
         ThemeColorHelper.applySystemBars(this)
 
