@@ -424,6 +424,8 @@
     <string name="loading_decrypt">Decrypting…</string>
     <string name="loading_saving">Saving…</string>
     <string name="loading_large_file">Loading large file…</string>
+    <string name="download_eta">Remaining %1$s</string>
+    <string name="download_eta_calculating">Calculating remaining time…</string>
     <string name="large_file_stats_disabled">Statistics disabled in large file mode</string>
     <string name="large_file_read_only_mode">File is too large, entered high-performance read-only mode</string>
     <string name="cannot_save_large_file">Cannot save in large file or read-only mode to prevent data loss</string>

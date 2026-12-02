@@ -385,6 +385,8 @@
     <string name="loading_decrypt">正在解密…</string>
     <string name="loading_saving">正在保存…</string>
     <string name="loading_large_file">正在加载大文件…</string>
+    <string name="download_eta">剩余 %1$s</string>
+    <string name="download_eta_calculating">正在计算剩余时间…</string>
     <string name="large_file_stats_disabled">大文件模式已禁用统计</string>
     <string name="large_file_read_only_mode">文件过大，已进入高性能只读阅读模式</string>
     <string name="cannot_save_large_file">大文件或只读模式下禁止保存，以免损坏原文件</string>

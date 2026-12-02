@@ -424,6 +424,8 @@
     <string name="loading_decrypt">Расшифровка…</string>
     <string name="loading_saving">Сохранение…</string>
     <string name="loading_large_file">Загрузка большого файла…</string>
+    <string name="download_eta">Осталось %1$s</string>
+    <string name="download_eta_calculating">Расчёт оставшегося времени…</string>
     <string name="large_file_stats_disabled">Статистика отключена в режиме больших файлов</string>
     <string name="large_file_read_only_mode">Файл слишком большой, включён высокопроизводительный режим только для чтения</string>
     <string name="cannot_save_large_file">Сохранение невозможно в режиме больших файлов или только для чтения во избежание потери данных</string>

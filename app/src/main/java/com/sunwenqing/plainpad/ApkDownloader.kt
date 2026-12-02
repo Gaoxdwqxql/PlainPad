@@ -38,6 +38,14 @@ object ApkDownloader {
         val location: String
     )
 
+    private data class Progress(
+        val percent: Int,
+        val downloaded: Long,
+        val total: Long,
+        val bytesPerSecond: Long,
+        val etaSeconds: Long
+    )
+
     private class Target(
         val uri: Uri?,
         val part: File?,
@@ -100,6 +108,8 @@ object ApkDownloader {
         b.tvDownloadTitle.text = "下载 PlainPad v$version"
         b.tvDownloadStatus.text = "正在连接下载渠道…"
         b.tvDownloadPercent.text = ""
+        b.tvDownloadSpeed.text = "--"
+        b.tvDownloadEta.text = ""
         b.pbDownload.isIndeterminate = true
 
         val dialog = MaterialAlertDialogBuilder(activity)
@@ -117,17 +127,37 @@ object ApkDownloader {
         }
 
         dialog.show()
+        EinkStyler.applyDialog(dialog)
 
         job = activity.lifecycleScope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
-                    download(activity, url, version, expectedSha256) { percent, status ->
+                    download(activity, url, version, expectedSha256) { progress ->
                         activity.runOnUiThread {
                             if (dialog.isShowing) {
-                                b.pbDownload.isIndeterminate = percent < 0
-                                if (percent >= 0) b.pbDownload.progress = percent
-                                b.tvDownloadPercent.text = if (percent >= 0) "$percent%" else ""
-                                b.tvDownloadStatus.text = status
+                                b.pbDownload.isIndeterminate = progress.percent < 0
+                                if (progress.percent >= 0) b.pbDownload.progress = progress.percent
+                                b.tvDownloadPercent.text =
+                                    if (progress.percent >= 0) "${progress.percent}%" else ""
+                                b.tvDownloadStatus.text = when {
+                                    progress.total > 0 ->
+                                        "${formatBytes(progress.downloaded)} / ${formatBytes(progress.total)}"
+                                    progress.downloaded > 0 -> formatBytes(progress.downloaded)
+                                    else -> "正在连接下载渠道…"
+                                }
+                                b.tvDownloadSpeed.text = if (progress.bytesPerSecond > 0) {
+                                    "${formatBytes(progress.bytesPerSecond)}/s"
+                                } else {
+                                    "--"
+                                }
+                                b.tvDownloadEta.text = when {
+                                    progress.etaSeconds >= 0 -> activity.getString(
+                                        R.string.download_eta,
+                                        formatDuration(progress.etaSeconds)
+                                    )
+                                    progress.total > 0 -> activity.getString(R.string.download_eta_calculating)
+                                    else -> ""
+                                }
                             }
                         }
                     }
@@ -166,7 +196,7 @@ object ApkDownloader {
         url: String,
         version: String,
         expectedSha256: String,
-        onProgress: (Int, String) -> Unit
+        onProgress: (Progress) -> Unit
     ): Result {
         val fileName = "PlainPad-v$version.apk"
         val target = createTarget(activity, fileName)
@@ -174,7 +204,7 @@ object ApkDownloader {
         var success = false
 
         try {
-            onProgress(-1, "正在连接下载渠道…")
+            onProgress(Progress(-1, 0, 0, 0, -1))
             connection = (URL(url).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 15_000
                 readTimeout = 30_000
@@ -194,6 +224,12 @@ object ApkDownloader {
             val digest = MessageDigest.getInstance("SHA-256")
             var downloaded = 0L
             var lastPercent = -2
+            val startedNs = System.nanoTime()
+            var lastSampleNs = startedNs
+            var lastSampleBytes = 0L
+            var lastUiNs = startedNs
+            var speed = 0.0
+            onProgress(Progress(0, 0, total, 0, -1))
 
             connection.inputStream.use { input ->
                 val buffer = ByteArray(64 * 1024)
@@ -205,21 +241,29 @@ object ApkDownloader {
                     digest.update(buffer, 0, read)
                     downloaded += read
 
+                    val now = System.nanoTime()
+                    val sampleElapsed = now - lastSampleNs
+                    if (sampleElapsed >= 500_000_000L) {
+                        val instant = (downloaded - lastSampleBytes) * 1_000_000_000.0 / sampleElapsed
+                        speed = if (speed <= 0.0) instant else speed * 0.7 + instant * 0.3
+                        lastSampleNs = now
+                        lastSampleBytes = downloaded
+                    }
+
                     val percent = if (total > 0) {
                         ((downloaded * 100) / total).toInt().coerceIn(0, 100)
                     } else {
                         -1
                     }
-                    if (percent != lastPercent) {
+                    if (percent != lastPercent || now - lastUiNs >= 500_000_000L) {
                         lastPercent = percent
-                        onProgress(
-                            percent,
-                            if (total > 0) {
-                                "${formatBytes(downloaded)} / ${formatBytes(total)}"
-                            } else {
-                                formatBytes(downloaded)
-                            }
-                        )
+                        lastUiNs = now
+                        val eta = if (total > 0 && speed > 1.0) {
+                            ((total - downloaded) / speed).toLong().coerceAtLeast(0)
+                        } else {
+                            -1L
+                        }
+                        onProgress(Progress(percent, downloaded, total, speed.toLong(), eta))
                     }
                 }
             }
@@ -306,5 +350,17 @@ object ApkDownloader {
         val kb = bytes / 1024.0
         if (kb < 1024) return String.format("%.1f KB", kb)
         return String.format("%.1f MB", kb / 1024.0)
+    }
+
+    private fun formatDuration(seconds: Long): String {
+        val safe = seconds.coerceAtLeast(0)
+        val h = safe / 3600
+        val m = (safe % 3600) / 60
+        val s = safe % 60
+        return if (h > 0) {
+            String.format(java.util.Locale.US, "%d:%02d:%02d", h, m, s)
+        } else {
+            String.format(java.util.Locale.US, "%02d:%02d", m, s)
+        }
     }
 }

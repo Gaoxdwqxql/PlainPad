@@ -424,6 +424,8 @@
     <string name="loading_decrypt">Wird entschlüsselt…</string>
     <string name="loading_saving">Wird gespeichert…</string>
     <string name="loading_large_file">Große Datei wird geladen…</string>
+    <string name="download_eta">Verbleibend %1$s</string>
+    <string name="download_eta_calculating">Verbleibende Zeit wird berechnet…</string>
     <string name="large_file_stats_disabled">Statistik im Großdatei-Modus deaktiviert</string>
     <string name="large_file_read_only_mode">Datei ist zu groß, schreibgeschützter Hochleistungsmodus aktiviert</string>
     <string name="cannot_save_large_file">Speichern im Großdatei- oder schreibgeschützten Modus nicht möglich, um Datenverlust zu vermeiden</string>
