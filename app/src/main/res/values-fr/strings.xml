@@ -425,7 +425,7 @@
     <string name="loading_saving">Enregistrement…</string>
     <string name="loading_large_file">Chargement du fichier volumineux…</string>
     <string name="download_eta">Restant %1$s</string>
-    <string name="download_eta_calculating">Calcul du temps restant…</string>
+    <string name="download_eta_calculating">Calcul…</string>
     <string name="large_file_stats_disabled">Statistiques désactivées en mode fichier volumineux</string>
     <string name="large_file_read_only_mode">Fichier trop volumineux, passage en mode lecture seule hautes performances</string>
     <string name="cannot_save_large_file">Enregistrement impossible en mode fichier volumineux ou lecture seule afin d\'éviter toute perte de données</string>

@@ -105,8 +105,8 @@ object ApkDownloader {
         fallbackUrl: String? = null
     ) {
         val b = DialogDownloadBinding.inflate(activity.layoutInflater)
-        b.tvDownloadTitle.text = "下载 PlainPad v$version"
-        b.tvDownloadStatus.text = "正在连接下载渠道…"
+        b.tvDownloadTitle.text = "下载 v$version"
+        b.tvDownloadStatus.text = "连接中…"
         b.tvDownloadPercent.text = ""
         b.tvDownloadSpeed.text = "--"
         b.tvDownloadEta.text = ""
@@ -143,7 +143,7 @@ object ApkDownloader {
                                     progress.total > 0 ->
                                         "${formatBytes(progress.downloaded)} / ${formatBytes(progress.total)}"
                                     progress.downloaded > 0 -> formatBytes(progress.downloaded)
-                                    else -> "正在连接下载渠道…"
+                                    else -> "连接中…"
                                 }
                                 b.tvDownloadSpeed.text = if (progress.bytesPerSecond > 0) {
                                     "${formatBytes(progress.bytesPerSecond)}/s"
@@ -172,8 +172,8 @@ object ApkDownloader {
                 if (!cancelled && !activity.isFinishing && !activity.isDestroyed) {
                     if (!fallbackUrl.isNullOrBlank()) {
                         MaterialAlertDialogBuilder(activity)
-                            .setTitle("下载渠道不可用")
-                            .setMessage((e.message ?: "网络或渠道异常") + "\n\n改用 GitHub 官方下载？")
+                            .setTitle("下载失败")
+                            .setMessage("${e.message ?: "网络异常"}\n\n改用 GitHub 下载？")
                             .setPositiveButton("改用 GitHub") { _, _ ->
                                 start(activity, fallbackUrl, version, expectedSha256)
                             }
@@ -182,7 +182,7 @@ object ApkDownloader {
                     } else {
                         MaterialAlertDialogBuilder(activity)
                             .setTitle("下载失败")
-                            .setMessage(e.message ?: "网络或渠道异常")
+                            .setMessage(e.message ?: "网络异常")
                             .setPositiveButton(R.string.close, null)
                             .show()
                     }
@@ -213,11 +213,11 @@ object ApkDownloader {
                 setRequestProperty("User-Agent", "PlainPad-Android")
             }
             val code = connection.responseCode
-            if (code !in 200..299) throw IOException("下载渠道返回 HTTP $code")
+            if (code !in 200..299) throw IOException("HTTP $code")
 
             val type = connection.contentType.orEmpty()
             if (type.contains("text/html", ignoreCase = true)) {
-                throw IOException("该渠道返回的是网页，不是 APK")
+                throw IOException("渠道返回的不是 APK")
             }
 
             val total = connection.contentLengthLong
@@ -271,7 +271,7 @@ object ApkDownloader {
             val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
             if (expectedSha256.isNotBlank() && !actualSha.equals(expectedSha256, ignoreCase = true)) {
                 throw IOException(
-                    "SHA-256 校验失败，文件已删除\n" +
+                    "SHA-256 不匹配，文件已删除\n" +
                         "期望：${expectedSha256.take(16)}…\n实际：${actualSha.take(16)}…"
                 )
             }
@@ -295,9 +295,9 @@ object ApkDownloader {
                 put(MediaStore.Downloads.IS_PENDING, 1)
             }
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                ?: throw IOException("无法在 Downloads 创建文件")
+                ?: throw IOException("无法创建下载文件")
             val output = resolver.openOutputStream(uri)
-                ?: throw IOException("无法写入 Downloads")
+                ?: throw IOException("无法写入下载文件")
             return Target(
                 uri = uri,
                 part = null,
@@ -330,16 +330,15 @@ object ApkDownloader {
         result: Result,
         expectedSha256: String
     ) {
-        val verify = if (expectedSha256.isBlank()) "未提供期望 SHA-256" else "SHA-256 校验通过"
+        val verify = if (expectedSha256.isBlank()) "未提供" else "通过"
         MaterialAlertDialogBuilder(activity)
             .setTitle("下载完成")
             .setMessage(
-                "版本：v$version\n" +
-                    "大小：${formatBytes(result.size)}\n" +
+                "v$version · ${formatBytes(result.size)}\n" +
                     "校验：$verify\n" +
                     "SHA-256：${result.sha256}\n\n" +
-                    "文件位置：\n${result.location}\n\n" +
-                    "PlainPad 不会自动安装。需要安装时请自行在文件管理器中打开该 APK。"
+                    "位置：\n${result.location}\n\n" +
+                    "不会自动安装，请在文件管理器中打开。"
             )
             .setPositiveButton(R.string.close, null)
             .show()

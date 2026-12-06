@@ -17,7 +17,7 @@ object DownloadChannelsSheet {
     fun show(activity: AppCompatActivity, info: AppVersion) {
         val b = SheetDownloadChannelsBinding.inflate(activity.layoutInflater)
         b.tvSheetTitle.text = "v${info.version}"
-        b.tvSheetNote.text = info.note.ifBlank { "包含最新的功能与修复" }
+        b.tvSheetNote.text = info.note.ifBlank { "最新版本" }
         b.tvSheetSha.text = if (info.sha256.isBlank()) {
             "SHA-256：未提供"
         } else {
@@ -73,7 +73,7 @@ object DownloadChannelsSheet {
         b.btnLanzou.setOnClickListener {
             dialog.dismiss()
             copyText(activity, "PlainPad Lanzou password", VersionCatalog.LANZOU_PASSWORD)
-            Toast.makeText(activity, "蓝奏云密码已复制：ppad", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, "密码已复制：ppad", Toast.LENGTH_SHORT).show()
             openUrl(activity, info.lanzou)
         }
         b.btnCopySha.setOnClickListener {

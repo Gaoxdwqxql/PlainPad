@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:gravity="start|center_vertical"
-            android:text="GitHub 官方直链" />
+            android:text="GitHub 直链" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMirror"
@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="start|center_vertical"
-            android:text="Pages 文件镜像" />
+            android:text="Pages 镜像" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLanzou"
@@ -74,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="start|center_vertical"
-            android:text="蓝奏云（密码 ppad）" />
+            android:text="蓝奏云（ppad）" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCopySha"
